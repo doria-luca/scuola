@@ -95,6 +95,7 @@ public class Giocatore {
                             System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
                             sottoAttacco.hp -= 1;
                         }
+                        campo[i].usoAbilita(sottoAttacco);
                         if (sottoAttacco.hp <= 0) {
                             System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
                             for (int k = 0; k < avversario.campo.length; k++) {
@@ -132,6 +133,7 @@ public class Giocatore {
                             System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
                             sottoAttacco.hp -= 1;
                         }
+                        campo[i].usoAbilita(sottoAttacco);
                         if (sottoAttacco.hp <= 0) {
                             System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
                             for (int k = 0; k < avversario.campo.length; k++) {
@@ -169,6 +171,7 @@ public class Giocatore {
                             System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
                             sottoAttacco.hp -= 1;
                         }
+                        campo[i].usoAbilita(sottoAttacco);
                         if (sottoAttacco.hp <= 0) {
                             System.out.println("La carta " + sottoAttacco.nome + "di " + avversario.nome + ", è stata distrutta!");
                             for (int k = 0; k < avversario.campo.length; k++) {
@@ -206,6 +209,7 @@ public class Giocatore {
                             System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
                             sottoAttacco.hp -= 1;
                         }
+                        campo[i].usoAbilita(sottoAttacco);
                         if (sottoAttacco.hp <= 0) {
                             System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
                             for (int k = 0; k < avversario.campo.length; k++) {
@@ -243,6 +247,7 @@ public class Giocatore {
                             System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
                             sottoAttacco.hp -= 1;
                         }
+                        campo[i].usoAbilita(sottoAttacco);
                         if (sottoAttacco.hp <= 0) {
                             System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
                             for (int k = 0; k < avversario.campo.length; k++) {
@@ -280,6 +285,7 @@ public class Giocatore {
                             System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
                             sottoAttacco.hp -= 1;
                         }
+                        campo[i].usoAbilita(sottoAttacco);
                         if (sottoAttacco.hp <= 0) {
                             System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
                             for (int k = 0; k < avversario.campo.length; k++) {
