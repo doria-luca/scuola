@@ -31,25 +31,37 @@ public class Giocatore {
     }
 
     public void evocaCarta(){
-        Carta cartaDaEvocare = mano[0];
-        for (int i = 1; i < mano.length; i++) {
-            if (mano[i] != null) {
-                if (cartaDaEvocare.hp < mano[i].hp) {
-                    cartaDaEvocare = mano[i];
+        Carta cartaDaEvocare = this.mano[0];
+        int pos = -1;
+        for (int i = 0; i < this.mano.length; i++) {
+            if (mano[i] != null && cartaDaEvocare == null){
+                cartaDaEvocare = this.mano[i];
+                pos = i;
+            }
+            else if (mano[i] != null && cartaDaEvocare != null){
+                if (mano[i].hp > cartaDaEvocare.hp){
+                    cartaDaEvocare = this.mano[i];
+                    pos = i;
                 }
             }
         }
-        boolean evocata = false;
-        for (int i = 0; i < campo.length; i++) {
-            if (campo[i] == null) {
-                campo[i] = cartaDaEvocare;
-                System.out.println("Carta evocata: " + campo[i].nome);
-                evocata = true;
-                break;
+        if (pos != -1 && this.spazioCampo() > 0){
+            for (int i = 0; i < this.campo.length; i++) {
+                if (this.campo[i] == null){
+                    this.campo[i] = cartaDaEvocare;
+                    this.mano[pos] = null;
+                    System.out.println("Carta evocata: " + cartaDaEvocare.nome);
+                    return;
+                }
             }
         }
-        if (!evocata) {
-            System.out.println("Campo pieno, impossibile evocare una nuova carta.");
+        if (this.spazioMano() == 5){
+            System.out.println("La mano è vuota, impossibile evocare una nuova carta.");
+            return;
+        }
+        else if (this.spazioCampo() == 0){
+            System.out.println("Il campo è pieno, impossibile evocare una nuova carta.");
+            return;
         }
     }
 
@@ -62,249 +74,54 @@ public class Giocatore {
         }
         for (int i = 0; i < campo.length; i++) {
             if (campo[i] != null){
-                if (avversario.campoVuoto() && avversario.vita > 0){
-                    avversario.vita -= 1;
-                    System.out.println("Il giocatore " + avversario.nome + " ha subito un attacco diretto! Vita rimanente: " + avversario.vita + " HP");
-                    continue;
+                if (avversario.spazioCampo() == 5){
+                    if (avversario.vita > 0){
+                        avversario.vita--;
+                        System.out.println(avversario.nome + " non ha carte in campo. " + this.nome + " infligge 1 danno diretto.");
+                    }
+                    else {
+                        System.out.println(avversario.nome + " è morto.");
+                        return;
+                    }
                 }
-                else if (avversario.vita <= 0){
-                    System.out.println("Il giocatore " + avversario.nome + " è stato sconfitto!");
-                    break;
-                }
-                switch (campo[i].target) {
-                    case ATK_FORTE:
-                        System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", attaccherà la carta con l'ATK più alto di " + avversario.nome + ".");
-                        Carta sottoAttacco = avversario.campo[0];
+                else {
+                    Carta cartaSottoAttacco = avversario.campo[campo[i].trovaTarget(campo[i].target, avversario.campo)];
+                    if (campo[i].abilita == null && cartaSottoAttacco.abilita == null){
+                        if (campo[i].atk - cartaSottoAttacco.def > 1) {
+                            int dannoInflitto = campo[i].atk - cartaSottoAttacco.def;
+                            cartaSottoAttacco.hp -= dannoInflitto;
+                            System.out.println(campo[i].nome + " attacca " + cartaSottoAttacco.nome + " infliggendo " + dannoInflitto + " danni.");
+                        }
+                        else {
+                            cartaSottoAttacco.hp -= 1;
+                            System.out.println(campo[i].nome + " attacca " + cartaSottoAttacco.nome + " infliggendo 1 danno.");
+                        }
+                    }
+                    else {
+                        campo[i].usoAbilita(cartaSottoAttacco);
+                    }
+                    if (cartaSottoAttacco.hp <= 0){
+                        System.out.println(cartaSottoAttacco.nome + " è stato distrutto!");
                         for (int j = 0; j < avversario.campo.length; j++) {
-                            if (sottoAttacco == null) {
-                                sottoAttacco = avversario.campo[j];
-                                continue;
-                            }
-                            if (avversario.campo[j] != null) {
-                                if (sottoAttacco.atk < avversario.campo[j].atk) {
-                                    sottoAttacco = avversario.campo[j];
-                                }
+                            if (avversario.campo[j] == cartaSottoAttacco){
+                                avversario.campo[j] = null;
+                                break;
                             }
                         }
-                        int danno = campo[i].atk - sottoAttacco.def;
-                        if (danno > 0) {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto " + danno + " danni alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= danno;
-                        }
-                        else {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= 1;
-                        }
-                        if (sottoAttacco.hp <= 0) {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
-                            for (int k = 0; k < avversario.campo.length; k++) {
-                                if (avversario.campo[k] != null && avversario.campo[k].equals(sottoAttacco)) {
-                                    avversario.campo[k] = null;
-                                    break;
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", ha ora " + sottoAttacco.hp + " HP rimanenti.");
-                        }
-                        break;
-                    
-                    case ATK_DEBOLE:
-                        System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", attaccherà la carta con l'ATK più basso di " + avversario.nome + ".");
-                        sottoAttacco = avversario.campo[0];
-                        for (int j = 0; j < avversario.campo.length; j++) {
-                            if (sottoAttacco == null) {
-                                sottoAttacco = avversario.campo[j];
-                                continue;
-                            }
-                            if (avversario.campo[j] != null) {
-                                if (sottoAttacco.atk > avversario.campo[j].atk) {
-                                    sottoAttacco = avversario.campo[j];
-                                }
-                            }
-                        }
-                        danno = campo[i].atk - sottoAttacco.def;
-                        if (danno > 0) {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto " + danno + " danni alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= danno;
-                        }
-                        else {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= 1;
-                        }
-                        if (sottoAttacco.hp <= 0) {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
-                            for (int k = 0; k < avversario.campo.length; k++) {
-                                if (avversario.campo[k] != null && avversario.campo[k].equals(sottoAttacco)) {
-                                    avversario.campo[k] = null;
-                                    break;
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", ha ora " + sottoAttacco.hp + " HP rimanenti.");
-                        }
-                        break;
-                    
-                    case DEF_FORTE:
-                        System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", attaccherà la carta con la DEF più alta di " + avversario.nome + ".");
-                        sottoAttacco = avversario.campo[0];
-                        for (int j = 0; j < avversario.campo.length; j++) {
-                            if (sottoAttacco == null) {
-                                sottoAttacco = avversario.campo[j];
-                                continue;
-                            }
-                            if (avversario.campo[j] != null) {
-                                if (sottoAttacco.def < avversario.campo[j].def) {
-                                    sottoAttacco = avversario.campo[j];
-                                }
-                            }
-                        }
-                        danno = campo[i].atk - sottoAttacco.def;
-                        if (danno > 0) {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto " + danno + " danni alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= danno;
-                        }
-                        else {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= 1;
-                        }
-                        if (sottoAttacco.hp <= 0) {
-                            System.out.println("La carta " + sottoAttacco.nome + "di " + avversario.nome + ", è stata distrutta!");
-                            for (int k = 0; k < avversario.campo.length; k++) {
-                                if (avversario.campo[k] != null && avversario.campo[k].equals(sottoAttacco)) {
-                                    avversario.campo[k] = null;
-                                    break;
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("La carta " + sottoAttacco.nome + "di " + avversario.nome + ", ha ora " + sottoAttacco.hp + " HP rimanenti.");
-                        }
-                        break;
-
-                    case DEF_DEBOLE:
-                        System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", attaccherà la carta con la DEF più bassa di " + avversario.nome + ".");
-                        sottoAttacco = avversario.campo[0];
-                        for (int j = 0; j < avversario.campo.length; j++) {
-                            if (sottoAttacco == null) {
-                                sottoAttacco = avversario.campo[j];
-                                continue;
-                            }
-                            if (avversario.campo[j] != null) {
-                                if (sottoAttacco.def > avversario.campo[j].def) {
-                                    sottoAttacco = avversario.campo[j];
-                                }
-                            }
-                        }
-                        danno = campo[i].atk - sottoAttacco.def;
-                        if (danno > 0) {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto " + danno + " danni alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= danno;
-                        }
-                        else {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= 1;
-                        }
-                        if (sottoAttacco.hp <= 0) {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
-                            for (int k = 0; k < avversario.campo.length; k++) {
-                                if (avversario.campo[k] != null && avversario.campo[k].equals(sottoAttacco)) {
-                                    avversario.campo[k] = null;
-                                    break;
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + " ha ora " + sottoAttacco.hp + " HP rimanenti.");
-                        }
-                        break;
-
-                    case HP_ALTO:
-                        System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", attaccherà la carta con gli HP più alti di " + avversario.nome + ".");
-                        sottoAttacco = avversario.campo[0];
-                        for (int j = 0; j < avversario.campo.length; j++) {
-                            if (sottoAttacco == null) {
-                                sottoAttacco = avversario.campo[j];
-                                continue;
-                            }
-                            if (avversario.campo[j] != null) {
-                                if (sottoAttacco.hp < avversario.campo[j].hp) {
-                                    sottoAttacco = avversario.campo[j];
-                                }
-                            }
-                        }
-                        danno = campo[i].atk - sottoAttacco.def;
-                        if (danno > 0) {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto " + danno + " danni alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= danno;
-                        }
-                        else {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= 1;
-                        }
-                        if (sottoAttacco.hp <= 0) {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
-                            for (int k = 0; k < avversario.campo.length; k++) {
-                                if (avversario.campo[k] != null && avversario.campo[k].equals(sottoAttacco)) {
-                                    avversario.campo[k] = null;
-                                    break;
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", ha ora " + sottoAttacco.hp + " HP rimanenti.");
-                        }
-                        break;
-
-                    case HP_BASSO:
-                        System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", attaccherà la carta con gli HP più bassi di " + avversario.nome + ".");
-                        sottoAttacco = avversario.campo[0];
-                        for (int j = 0; j < avversario.campo.length; j++) {
-                            if (sottoAttacco == null) {
-                                sottoAttacco = avversario.campo[j];
-                                continue;
-                            }
-                            if (avversario.campo[j] != null) {
-                                if (sottoAttacco.hp > avversario.campo[j].hp) {
-                                    sottoAttacco = avversario.campo[j];
-                                }
-                            }
-                        }
-                        danno = campo[i].atk - sottoAttacco.def;
-                        if (danno > 0) {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto " + danno + " danni alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= danno;
-                        }
-                        else {
-                            System.out.println("La carta " + campo[i].nome + ", di " + this.nome + ", ha inflitto 1 danno alla carta " + sottoAttacco.nome + ", di " + avversario.nome + ".");
-                            sottoAttacco.hp -= 1;
-                        }
-                        if (sottoAttacco.hp <= 0) {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", è stata distrutta!");
-                            for (int k = 0; k < avversario.campo.length; k++) {
-                                if (avversario.campo[k] != null && avversario.campo[k].equals(sottoAttacco)) {
-                                    avversario.campo[k] = null;
-                                    break;
-                                }
-                            }
-                        }
-                        else {
-                            System.out.println("La carta " + sottoAttacco.nome + ", di " + avversario.nome + ", ha ora " + sottoAttacco.hp + " HP rimanenti.");
-                        }
-                        break;
-                    default:
-                        break;
+                    }
+                    else {
+                        System.out.println(cartaSottoAttacco.nome + " ha " + cartaSottoAttacco.hp + " HP rimanenti.");
+                    }
                 }
             }
         }
     }
 
     public void pescaCarta(){
-        boolean mazzoVuoto = this.mazzoVuoto();
-        boolean manoVuota = this.manoVuota();
+        int spazioMazzo = this.spazioMazzo();
+        int spazioMano = this.spazioMano();
         boolean pescato = false;
-        for (int i = 0; i < mano.length && !manoVuota && !mazzoVuoto && !pescato; i++) {
+        for (int i = 0; i < mano.length && spazioMano > 0 && spazioMazzo > 0 && !pescato; i++) {
             if (mano[i] == null){
                 for (int j = 0; j < mazzo.length; j++) {
                     if (mazzo[j] != null){
@@ -317,39 +134,42 @@ public class Giocatore {
                 }
             }
         }
-        if (mazzoVuoto){
+        if (spazioMazzo == 0){
             System.out.println("Il mazzo è vuoto, impossibile pescare una nuova carta.");
         }
-        else if (!manoVuota && !pescato){
+        else if (spazioMano == 0 && !pescato){
             System.out.println("La mano è piena, impossibile pescare una nuova carta.");
         }
     }
 
-    public boolean mazzoVuoto(){
+    public int spazioMazzo(){
+        int counter = 0;
         for (int i = 0; i < mazzo.length; i++) {
-            if (mazzo[i] != null){
-                return false;
+            if (mazzo[i] == null){
+                counter ++;
             }
-        }
-        return true;
+        };
+        return counter;
     }
 
-    public boolean manoVuota(){
+    public int spazioMano(){
+        int counter = 0;
         for (int i = 0; i < mano.length; i++) {
-            if (mano[i] != null){
-                return false;
+            if (mano[i] == null){
+                counter ++;
             }
         }
-        return true;
+        return counter;
     }
 
-    public boolean campoVuoto(){
+    public int spazioCampo(){
+        int counter = 0;
         for (int i = 0; i < campo.length; i++) {
-            if (campo[i] != null){
-                return false;
+            if (campo[i] == null){
+                counter ++;
             }
         }
-        return true;
+        return counter;
     }
 
     public boolean isSconfitto(){
