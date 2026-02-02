@@ -11,7 +11,9 @@ public class Automa {
     
     public int[] calcolaStato(int sinistra, int centro, int destra) {
         int[] stati = new int[8];
+        String regolaBin = Integer.toBinaryString(regola);
         
+
 
     }
     
