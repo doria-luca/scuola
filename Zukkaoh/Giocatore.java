@@ -24,38 +24,14 @@ public class Giocatore {
 
     public Carta[] generaMano() {
         Carta[] mano = new Carta[10];
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 10; i++) {
             mano[i] = mazzo[i];
         }
         return mano;
     }
 
     public void evocaCarta(){
-        Carta cartaDaEvocare = this.mano[0];
-        int pos = -1;
-        for (int i = 0; i < this.mano.length; i++) {
-            if (mano[i] != null && cartaDaEvocare == null){
-                cartaDaEvocare = this.mano[i];
-                pos = i;
-            }
-            else if (mano[i] != null && cartaDaEvocare != null){
-                if (mano[i].hp > cartaDaEvocare.hp){
-                    cartaDaEvocare = this.mano[i];
-                    pos = i;
-                }
-            }
-        }
-        if (pos != -1 && this.spazioCampo() > 0){
-            for (int i = 0; i < this.campo.length; i++) {
-                if (this.campo[i] == null){
-                    this.campo[i] = cartaDaEvocare;
-                    this.mano[pos] = null;
-                    System.out.println("Carta evocata: " + cartaDaEvocare.nome);
-                    return;
-                }
-            }
-        }
-        if (this.spazioMano() == 5){
+        if (this.spazioMano() == 10){
             System.out.println("La mano è vuota, impossibile evocare una nuova carta.");
             return;
         }
@@ -63,15 +39,23 @@ public class Giocatore {
             System.out.println("Il campo è pieno, impossibile evocare una nuova carta.");
             return;
         }
+        this.mano = Utility.bubbleSortVita(this.mano);
+        int count = 0;
+        for (int i = 0; i < campo.length; i++) {
+            if (campo[i] == null){
+                while(mano[count] == null){
+                    count++;
+                }
+                campo[i] = mano[count];
+                System.out.println("Carta evocata: " + mano[count].nome);
+                mano[0] = null;
+                return;
+            }
+        }
     }
 
-    public void battaglia(Giocatore avversario, boolean insertionSort) {
-        if (insertionSort) {
-            this.campo = Utility.insertionSortTotale(this.campo);
-        }
-        else {
-            this.campo = Utility.selectionSortTotale(this.campo);
-        }
+    public void battaglia(Giocatore avversario) {
+        this.campo = Utility.selectionSortTotale(this.campo);
         for (int i = 0; i < campo.length; i++) {
             if (campo[i] != null){
                 if (avversario.spazioCampo() == 5){
@@ -86,6 +70,7 @@ public class Giocatore {
                 }
                 else {
                     Carta cartaSottoAttacco = avversario.campo[campo[i].trovaTarget(campo[i].target, avversario.campo)];
+                    int posizioneSottoAttacco = campo[i].trovaTarget(campo[i].target, avversario.campo);
                     if (campo[i].abilita == null && cartaSottoAttacco.abilita == null){
                         if (campo[i].atk - cartaSottoAttacco.def > 1) {
                             int dannoInflitto = campo[i].atk - cartaSottoAttacco.def;
@@ -101,13 +86,8 @@ public class Giocatore {
                         campo[i].usoAbilita(cartaSottoAttacco);
                     }
                     if (cartaSottoAttacco.hp <= 0){
+                        avversario.campo[posizioneSottoAttacco] = null;
                         System.out.println(cartaSottoAttacco.nome + " è stato distrutto!");
-                        for (int j = 0; j < avversario.campo.length; j++) {
-                            if (avversario.campo[j] == cartaSottoAttacco){
-                                avversario.campo[j] = null;
-                                break;
-                            }
-                        }
                     }
                     else {
                         System.out.println(cartaSottoAttacco.nome + " ha " + cartaSottoAttacco.hp + " HP rimanenti.");
@@ -121,7 +101,7 @@ public class Giocatore {
         int spazioMazzo = this.spazioMazzo();
         int spazioMano = this.spazioMano();
         boolean pescato = false;
-        for (int i = 0; i < mano.length && spazioMano > 0 && spazioMazzo > 0 && !pescato; i++) {
+        for (int i = 0; i < mano.length && spazioMano > 0 && spazioMazzo < 50 && !pescato; i++) {
             if (mano[i] == null){
                 for (int j = 0; j < mazzo.length; j++) {
                     if (mazzo[j] != null){
@@ -134,7 +114,7 @@ public class Giocatore {
                 }
             }
         }
-        if (spazioMazzo == 0){
+        if (spazioMazzo == 50){
             System.out.println("Il mazzo è vuoto, impossibile pescare una nuova carta.");
         }
         else if (spazioMano == 0 && !pescato){

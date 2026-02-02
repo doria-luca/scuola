@@ -14,22 +14,22 @@ public class Partita {
     
     public void turno(){
         if (turno % 2 == 0){
-            giocatore1.mano = Utility.insertionSortVita(giocatore1.mano);
+            giocatore1.mano = Utility.bubbleSortVita(giocatore1.mano);
             System.out.println("Turno di " + giocatore1.nome);
             giocatore1.evocaCarta();
             if (primoTurno) {
                 primoTurno = false;
             } 
             else {
-                giocatore1.battaglia(giocatore2, true);
+                giocatore1.battaglia(giocatore2);
             }
             giocatore1.pescaCarta();
         } 
         else {
-            giocatore2.mano = Utility.selectionSortVita(giocatore2.mano);
+            giocatore2.mano = Utility.bubbleSortVita(giocatore2.mano);
             System.out.println("Turno di " + giocatore2.nome);
             giocatore2.evocaCarta();
-            giocatore2.battaglia(giocatore1, false);
+            giocatore2.battaglia(giocatore1);
             giocatore2.pescaCarta();
         }
     }
