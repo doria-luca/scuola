@@ -12,7 +12,7 @@ public class Cerchio implements Forma {
     
     @Override
     public boolean contiene(double x, double y){
-        return Math.pow(x - centroX, 2.0) + Math.pow(y - centroY, 2) < Math.pow(raggio, 2);
+        return Math.pow(x - centroX, 2.0) + Math.pow(y - centroY, 2) <= Math.pow(raggio, 2);
     }
     @Override
     public char getCarattere(){

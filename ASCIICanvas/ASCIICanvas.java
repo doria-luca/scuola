@@ -66,7 +66,7 @@ public class ASCIICanvas {
     }
 
     public static void main(String[] args) {
-        Cerchio f1 = new Cerchio(25, 25, 15, '#');
+        Cerchio f1 = new Cerchio(10, 10, 7, '#');
         Rettangolo f2 = new Rettangolo(10, 10, 5, 2, '?');
         ASCIICanvas a = new ASCIICanvas(50, 50);
         a.aggiungiForma(f1);
