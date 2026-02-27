@@ -66,105 +66,95 @@ public class Carta {
     }
 
     public int trovaTarget(Target target, Carta[] campo){
-        switch (target) {
-            case ATK_FORTE:
-                Carta attaccare = campo[0];
-                int pos = 0;
-                for (int i = 1; i < campo.length; i++) {
-                    if (campo[i] != null){
-                        if (attaccare == null){
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                        else if (campo[i].atk > attaccare.atk) {
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                    }
+        Carta attaccare = campo[0];
+        int pos = 0;
+        for (int i = 0; i < campo.length; i++) {
+            if (campo[i] != null){
+                switch (target) {
+                    case ATK_FORTE:
+                                if (attaccare == null){
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                                else if (campo[i].atk > attaccare.atk) {
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                            
+                        
+                        break;
+                    case ATK_DEBOLE:
+                        pos = 0;
+                        
+                                if (attaccare == null){
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                                else if (campo[i].atk < attaccare.atk) {
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                            
+                        
+                        break;
+                    case DEF_FORTE:
+                        pos = 0;
+                        
+                                if (attaccare == null){
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                                else if (campo[i].def > attaccare.def) {
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                            
+                        
+                        break;
+                    case DEF_DEBOLE:
+                        pos = 0;
+                        
+                                if (attaccare == null){
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                                else if (campo[i].def < attaccare.def) {
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                            
+                        
+                        break;
+                    case HP_ALTO:
+                        pos = 0;
+                        
+                                if (attaccare == null){
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                                else if (campo[i].hp > attaccare.hp) {
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                            
+                        
+                        break;
+                    case HP_BASSO:
+                        pos = 0;
+                        
+                                if (attaccare == null){
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                                else if (campo[i].hp < attaccare.hp) {
+                                    attaccare = campo[i];
+                                    pos = i;
+                                }
+                        break;
                 }
-                return pos;
-            case ATK_DEBOLE:
-                attaccare = campo[0];
-                pos = 0;
-                for (int i = 1; i < campo.length; i++) {
-                    if (campo[i] != null){
-                        if (attaccare == null){
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                        else if (campo[i].atk < attaccare.atk) {
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                    }
-                }
-                return pos;
-            case DEF_FORTE:
-                attaccare = campo[0];
-                pos = 0;
-                for (int i = 1; i < campo.length; i++) {
-                    if (campo[i] != null){
-                        if (attaccare == null){
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                        else if (campo[i].def > attaccare.def) {
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                    }
-                }
-                return pos;
-            case DEF_DEBOLE:
-                attaccare = campo[0];
-                pos = 0;
-                for (int i = 1; i < campo.length; i++) {
-                    if (campo[i] != null){
-                        if (attaccare == null){
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                        else if (campo[i].def < attaccare.def) {
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                    }
-                }
-                return pos;
-            case HP_ALTO:
-                attaccare = campo[0];
-                pos = 0;
-                for (int i = 1; i < campo.length; i++) {
-                    if (campo[i] != null){
-                        if (attaccare == null){
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                        else if (campo[i].hp > attaccare.hp) {
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                    }
-                }
-                return pos;
-            case HP_BASSO:
-                attaccare = campo[0];
-                pos = 0;
-                for (int i = 1; i < campo.length; i++) {
-                    if (campo[i] != null){
-                        if (attaccare == null){
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                        else if (campo[i].hp < attaccare.hp) {
-                            attaccare = campo[i];
-                            pos = i;
-                        }
-                    }
-                }
-                return pos;
+            }
         }
-        return 0;
+        return pos;
     }
 
     public Abilita scegliAbilita(){

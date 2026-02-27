@@ -30,6 +30,8 @@ public class PoligoniConcentrici extends TurtleScreen {
                 t.forward(avanti);
                 t.left(angolo);
             }
+            quantiLati++;
+            angolo = 360 / quantiLati;
             avanti += distanza;
             t.penUp();
             t.goTo(t.position()[0] - Math.sqrt(Math.pow(circumraggio, 2) - Math.pow(apotema, 2)), t.position()[1] - apotema);

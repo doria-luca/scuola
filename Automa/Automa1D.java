@@ -69,7 +69,7 @@ public class Automa1D {
     }
     
         public static void main(String[] args) {
-            Automa1D ac = new Automa1D(100, 184);
+            Automa1D ac = new Automa1D(100, 30);
             int[] valori = ac.calcolaValori();
             for (int i = 0; i < 30; i++) {
                 ac.stampa();

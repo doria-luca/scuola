@@ -16,15 +16,36 @@ public class Automa2D {
 
     public void faiVive(){
         System.out.println("Quante celle vuoi far vivere?");
-        int quante = kbd.nextInt();
-        for (int i = 0; i < quante; i++) {
-            System.out.println("Dimmi la cordinata x (0 - " + (mappa[0].length - 1) + ")");
-            int x = kbd.nextInt();
-            System.out.println("Dimmi la cordinata y (0 - " + (mappa.length - 1) + ")");
-            int y = kbd.nextInt();
-            System.out.println("La cella in posizione (" + x + ", " + y + ") è viva");
-            mappa[y][x] = 1;
+        // int quante = kbd.nextInt();
+        // for (int i = 0; i < quante; i++) {
+        //     System.out.println("Dimmi la cordinata x (0 - " + (mappa[0].length - 1) + ")");
+        //     int x = kbd.nextInt();
+        //     System.out.println("Dimmi la cordinata y (0 - " + (mappa.length - 1) + ")");
+        //     int y = kbd.nextInt();
+        //     System.out.println("La cella in posizione (" + x + ", " + y + ") è viva");
+        //     mappa[y][x] = 1;
+        // }
+        mappa[3][3] = 1;
+        mappa[3][4] = 1;
+        mappa[3][5] = 1;
+    }
+
+    public int contaVicini(int x, int y) {
+        int viciniVivi = 0;
+        for (int i = x - 1; i < x + 2; i++) {
+            for (int j = y - 1; j < y + 2; j++) {
+                if (i == x && j == y) {
+                    continue;
+                }
+                if (i == -1 || j == -1 || i == mappa[0].length || j == mappa.length) {
+                    continue;
+                }
+                if (mappa[i][j] == 1){
+                    viciniVivi++;
+                }
+            }
         }
+        return viciniVivi;
     }
 
     public void nextStato() {
