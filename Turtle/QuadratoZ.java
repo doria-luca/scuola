@@ -51,6 +51,9 @@ public class QuadratoZ extends TurtleScreen {
     // Punteggi
     private int[] punteggi = new int[2];
 
+    // Stato del gioco
+    private boolean gameOver = false;
+
     public QuadratoZ() {
         super(CANVAS_SIZE, CANVAS_SIZE);
     }
@@ -100,12 +103,17 @@ public class QuadratoZ extends TurtleScreen {
 
     @Override
     public void loop() {
-        if (frameCount >= frameCountFinale) return;
+        if (frameCount >= frameCountFinale) {
+            disegnaPunteggioFinale();
+            return;
+        }
         // Gestisci l'input della tastiera
         handleInput();
 
         // Incrementa il contatore dei frame
         frameCount++;
+
+        calcolaPunteggio();
 
         // Muovi il quadrato ogni 8 frame (circa 7-8 volte al secondo)... 
         // Cambia per renderlo più veloce/lento
@@ -212,12 +220,16 @@ public class QuadratoZ extends TurtleScreen {
     }
 
     private void calcolaPunteggio(){
+        int puteggioBlu = 0;
+        int punteggioRosso = 0;
         for (int i = 0; i < celle.length; i++) {
             for (int j = 0; j < celle[i].length; j++) {
-                if (celle[i][j] == 1) punteggi[0]++;
-                if (celle[i][j] == 2) punteggi[1]++;
+                if (celle[i][j] == 1) puteggioBlu++;
+                if (celle[i][j] == 2) punteggioRosso++;
             }
         }
+        punteggi[0] = puteggioBlu;
+        punteggi[1] = punteggioRosso;
     }
 
     private void render() {
@@ -272,9 +284,9 @@ public class QuadratoZ extends TurtleScreen {
 
         // Imposta i colori
         quadratoBlu.setPenColor(Color.WHITE);
-        quadratoBlu.setFillColor(new Color(100, 150, 255));
+        quadratoBlu.setFillColor(new Color(0, 0, 255));
         quadratoRosso.setPenColor(Color.WHITE);
-        quadratoRosso.setFillColor(new Color(219, 33, 14));
+        quadratoRosso.setFillColor(new Color(255, 0, 0));
 
 
         // Posiziona la tartaruga nell'angolo in basso a sinistra della cella
@@ -324,7 +336,7 @@ public class QuadratoZ extends TurtleScreen {
                     sciaRosso.penUp();
                     sciaRosso.goTo(xSciaRosso - CELL_SIZE / 2.0 + 2, ySciaRosso - CELL_SIZE / 2.0 + 2);
                     sciaRosso.penDown();
-                    sciaBlu.beginFill();
+                    sciaRosso.beginFill();
                     for (int k = 0; k < 4; k++) {
                         sciaRosso.forward(CELL_SIZE - 4);
                         sciaRosso.left(90);
@@ -349,16 +361,33 @@ public class QuadratoZ extends TurtleScreen {
 
         // Posizione corrente in basso
         testo.goTo(-CANVAS_SIZE / 2 + 60, -CANVAS_SIZE / 2 + 10);
-        String posizioneBlu = "Posizione P1: ( "+ posXBlu + " " + posYBlu + ")";
+        String posizioneBlu = "Punteggio P1: " + punteggi[0];
         testo.write(posizioneBlu, "center", f);
         testo.goTo(CANVAS_SIZE / 2 - 60, -CANVAS_SIZE / 2 + 10);
-        String posizioneRosso = "Posizione P2: ( "+ posXRosso + " " + posYRosso + ")";
+        String posizioneRosso = "Punteggio P2: " + punteggi[1];
         testo.write(posizioneRosso, "center", f);
 
         // Tempo rimanente in alto
         testo.goTo(0, CANVAS_SIZE / 2 - 20);
         String tempo = "Tempo rimanente: " + ((frameCountFinale - frameCount) / 60) + " secondi!";
         testo.write(tempo, "center", f);
+    }
+
+    public void disegnaPunteggioFinale() {
+            testo.setPenColor(Color.WHITE); // Usiamo una tartaruga apposita
+    
+            // Creiamo un "Font" da usare per scrivere
+            Font f = new Font("Arial", Font.BOLD, 24);
+            String risultato;
+            if (punteggi[0] > punteggi[1]) {
+                risultato = "Vince il Blu! Punteggio: " + punteggi[0] + " a " + punteggi[1] + "!";
+            } else if (punteggi[1] > punteggi[0]) {
+                risultato = "Vince il Rosso! Punteggio: " + punteggi[1] + " a " + punteggi[0] + "!";
+            } else {
+                risultato = "Pareggio! Punteggio: " + punteggi[0] + " a " + punteggi[1] + "!";
+            }
+            testo.goTo(0, 0);
+            testo.write(risultato, "center", f);
     }
 
     public static void main(String[] args) {
