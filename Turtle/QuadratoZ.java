@@ -51,9 +51,6 @@ public class QuadratoZ extends TurtleScreen {
     // Punteggi
     private int[] punteggi = new int[2];
 
-    // Stato del gioco
-    private boolean gameOver = false;
-
     public QuadratoZ() {
         super(CANVAS_SIZE, CANVAS_SIZE);
     }
