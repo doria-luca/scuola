@@ -1,11 +1,14 @@
 package Sorts;
 
+// Sceglie un elemento come pivot e partiziona l'array in due sotto-array, uno con elementi più piccoli del pivot e uno con elementi più grandi, 
+// continua così fino a quando l'array non è più divisibile.
+
 public class QuickSort {
     public static void quickSort(int[] array, int low, int high){
         if (low < high) {
             int pivotIndex = partition(array, low, high);
             quickSort(array, low, pivotIndex - 1);
-            quickSort(array, pivotIndex + 1, high);
+            quickSort(array, pivotIndex + 1, high); 
         }
     }
 

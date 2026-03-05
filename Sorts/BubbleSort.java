@@ -1,5 +1,8 @@
 package Sorts;
 
+// Controlla a coppie, se il numero è più grande del successivo li scambia. 
+// Finito il primo giro si sa che l'ultimo numero è in posizione corretta, e così via.
+
 public class BubbleSort {
     public static int[] bubbleSort(int[] array){
         int lastIndex = array.length - 1;

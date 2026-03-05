@@ -1,5 +1,7 @@
 package Sorts;
 
+// Conta qanto volte ogni numero appare, poi ricostruisce l'array ordinato.
+
 public class CountingSort {
     public static void countingSort(int[] array) {
         int max = array[0];

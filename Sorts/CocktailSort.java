@@ -1,5 +1,8 @@
 package Sorts;
 
+// Controlla a coppie (da destra a sinistra e poi da sinistra a destra), se il numero è più grande del successivo li scambia. 
+// Finito il primo giro si sa che il primo e l'ultimo numero sono in posizione corretta, e così via.
+
 public class CocktailSort {
     public static int[] cocktailSort(int[] array){
         boolean swapped = true;

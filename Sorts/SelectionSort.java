@@ -1,5 +1,7 @@
 package Sorts;
 
+// Seleziona il numero più piccolo e lo mette in prima posizione, poi seleziona il secondo più piccolo e lo mette in seconda posizione, e così via.
+
 public class SelectionSort {
     public static void selectionSort(int[] array){
         for (int i = 0; i < array.length - 1; i++) {

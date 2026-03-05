@@ -1,5 +1,7 @@
 package Sorts;
 
+// Divide l'array in due metà fino a quando non si può più dividere, poi ordina ricorsivamente le due metà e infine le unisce.
+
 public class MergeSort {
     public static void mergeSort(int[] array){
         if (array.length < 2) return;

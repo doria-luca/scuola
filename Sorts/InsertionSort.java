@@ -1,5 +1,7 @@
 package Sorts;
 
+// Controlla ogni elemento e lo inserisce nella posizione corretta rispetto a quelli già ordinati.
+
 public class InsertionSort {
     public static void insertionSort(int[] array){
         for (int i = 1; i < array.length; i++) {

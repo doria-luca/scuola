@@ -1,5 +1,8 @@
 package Sorts;
 
+// Ordina i numeri in base alle cifre, partendo dalla cifra meno significativa fino alla più significativa, 
+// utilizzando un algoritmo di ordinamento stabile (come il counting sort) per ordinare le cifre.
+
 public class RadixSort {
     public static void radixSort(int[] array) {
         int max = array[0];
