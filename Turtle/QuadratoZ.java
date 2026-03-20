@@ -198,18 +198,21 @@ public class QuadratoZ extends TurtleScreen {
         int nuovaXRosso = posXRosso + dxRosso;
         int nuovaYRosso = posYRosso + dyRosso;
 
-        // Controlla i bordi della griglia
-        if (nuovaXBlu >= 0 && nuovaXBlu < GRID_SIZE) {
-            posXBlu = nuovaXBlu;
+        if (nuovaXBlu != posXRosso || nuovaYBlu != posYRosso) {
+            if (nuovaXBlu >= 0 && nuovaXBlu < GRID_SIZE) {
+                posXBlu = nuovaXBlu;
+            }
+            if (nuovaYBlu >= 0 && nuovaYBlu < GRID_SIZE) {
+                posYBlu = nuovaYBlu;
+            }   
         }
-        if (nuovaYBlu >= 0 && nuovaYBlu < GRID_SIZE) {
-            posYBlu = nuovaYBlu;
-        }
-        if (nuovaXRosso >= 0 && nuovaXRosso < GRID_SIZE) {
-            posXRosso = nuovaXRosso;
-        }
-        if (nuovaYRosso >= 0 && nuovaYRosso < GRID_SIZE) {
-            posYRosso = nuovaYRosso;
+        if(nuovaXRosso != posXBlu || nuovaYRosso != posYBlu){
+            if (nuovaXRosso >= 0 && nuovaXRosso < GRID_SIZE) {
+                posXRosso = nuovaXRosso;
+            }
+            if (nuovaYRosso >= 0 && nuovaYRosso < GRID_SIZE) {
+                posYRosso = nuovaYRosso;
+            }
         }
 
         celle[posXBlu][posYBlu] = 1;

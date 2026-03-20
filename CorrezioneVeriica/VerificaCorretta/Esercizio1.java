@@ -14,7 +14,7 @@ public class Esercizio1 {
         return left;
     }
 
-    public static int cittaVisitabili(double[] array, double target, int capacita, int kmPerLitro){
+    public static int cittaVisitabili(double[] array, int capacita, int kmPerLitro){
         double kmTotali = capacita * kmPerLitro;
         double[] distanzeCumulate = new double[array.length];
         double somma = 0;
@@ -30,6 +30,6 @@ public class Esercizio1 {
         System.out.println(upperBound(arr, 3.0));
         System.out.println(upperBound(arr, 7.0));
         System.out.println(upperBound(arr, 0.5));
-        citt
+        cittaVisitabili(arr, capacita, kmPerLitro);
     }
 }
