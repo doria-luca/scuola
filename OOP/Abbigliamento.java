@@ -15,7 +15,7 @@ public class Abbigliamento extends Prodotto implements Scontabile{
     
     @Override
     public String toString(){
-        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Taglia: " + this.taglia;
+        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Taglia: " + this.taglia + " - Tipo: Abbigliamento";
     }
 
     @Override

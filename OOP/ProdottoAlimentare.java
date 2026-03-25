@@ -21,6 +21,6 @@ public class ProdottoAlimentare extends Prodotto{
 
     @Override
     public String toString(){
-        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Calorie: " + this.calorie + " - Richiede refrigerazione: " + this.richiedeRefrigerazione;
+        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Calorie: " + this.calorie + " - Richiede refrigerazione: " + this.richiedeRefrigerazione + " - Tipo: Alimentare";
     }
 }

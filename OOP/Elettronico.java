@@ -15,7 +15,7 @@ public class Elettronico extends Prodotto implements Scontabile{
     
     @Override
     public String toString(){
-        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Garanzia: " + this.garanziaMesi + " mesi";
+        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Garanzia: " + this.garanziaMesi + " mesi" + " - Tipo: Elettronico";
     }
 
     @Override
