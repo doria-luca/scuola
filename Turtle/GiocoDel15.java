@@ -5,15 +5,20 @@ import java.awt.Font;
 import java.util.Random;
 
 public class GiocoDel15 extends TurtleScreen {
-    private int[] positions = generatePositions();
-    private static final int GRID_SIZE = 4;
+    private final int[][] positions = generatePositions();
+    private static final int GRID_SIZE = 4; // Da lasciare 4
     private static final int CELL_SIZE = 100;
     private static final int CANVAS_SIZE = GRID_SIZE * CELL_SIZE;
+
     public GiocoDel15() {
         super(CANVAS_SIZE, CANVAS_SIZE);
     }
+
     private Turtle griglia;
+    private Turtle vuota;
     private Turtle testo; 
+
+    private int dx = 0, dy = 0;
 
     @Override
     public void setup() {
@@ -23,19 +28,33 @@ public class GiocoDel15 extends TurtleScreen {
         griglia.hideTurtle();
         griglia.speed(0);
 
+        vuota = createTurtle();
+        vuota.hideTurtle();
+        vuota.speed(0);
+
         testo = createTurtle();
         testo.hideTurtle();
         testo.speed(0);
         testo.penUp();
+
+        shuffle();
     }
 
     @Override
     public void loop() {
+        if (checkWin()) {
+            clear();
+            testoFinale();
+            return;
+        }
         render();
+        handleInput();
+        spostaNumeriMatrice();
     }
 
     private void render() {
         disegnaGriglia();
+        disegnaVuota();
         disegnaNumeri();
     }
 
@@ -62,45 +81,131 @@ public class GiocoDel15 extends TurtleScreen {
         }
     }
 
+    private void disegnaVuota(){
+        int y = (CELL_SIZE * GRID_SIZE) - CELL_SIZE;
+        for (int i = 0; i < positions.length; i++) {
+            int x = -((CELL_SIZE * GRID_SIZE) - CELL_SIZE);
+            y -= CELL_SIZE;
+            for (int j = 0; j < positions[i].length; j++) {
+                x += CELL_SIZE;
+                if (positions[i][j] == 0){
+                    vuota.penUp();
+                    vuota.goTo(x, y);
+                    vuota.penDown();
+                    vuota.setFillColor(new Color(247, 231, 206));
+                    vuota.beginFill();
+                    for (int k = 0; k < 4; k++) {
+                        vuota.forward(CELL_SIZE);
+                        vuota.right(90);
+                    }
+                    vuota.endFill();
+                    return;
+                }
+            }
+        }
+    }
+
+    private void handleInput() {
+        String key = getLastKey();
+        if (key == null) return;
+
+        switch (key) {
+            case "up" -> dx = -1;
+            case "down" -> dx = 1;
+            case "left" -> dy = -1;
+            case "right" -> dy = 1;
+        }
+    }
+
+    private void spostaNumeriMatrice() {
+        for (int i = 0; i < positions.length; i++) {
+            for (int j = 0; j < positions[i].length; j++) {
+                if (positions[i][j] == 0) {
+                    try{
+                    positions[i][j] = positions[i + dx][j + dy];
+                    positions[i + dx][j + dy] = 0;
+                    }
+                    catch (ArrayIndexOutOfBoundsException e ) {}
+                    dx = 0;
+                    dy = 0;
+                }
+            }
+        }
+    }
+
+    public void testoFinale() {
+        testo.setPenColor(Color.BLACK);
+        Font f = new Font("Arial", Font.BOLD, 24);
+        testo.penUp();
+        testo.goTo(0, 0);
+        testo.penDown();
+        testo.write("Hai vinto!", "center", f);
+}
+
     private void disegnaNumeri() {
         testo.setPenColor(Color.BLACK);
         Font f = new Font("Arial", Font.PLAIN, 30);
         int position = 0;
-        int y = 140;
+        int y = CELL_SIZE + (CELL_SIZE / 2 - 10);
         for (int i = 0; i < 4; i++) {
-            int x = -250;
+            int x = -(CELL_SIZE * 2) - (CELL_SIZE / 2);
             for (int j = 0; j < 4; j++) {
-                x += 100;
-                if (position != 15) {
+                x += CELL_SIZE;
+                if (positions[i][j] != 0) {
                     testo.penUp();
                     testo.goTo(x, y);
                     testo.penDown();
-                    testo.write("" + positions[position], "center", f);
+                    testo.write("" + positions[position / 4][position % 4], "center", f);
                 }
                 position++;
             }
-            y -= 100;
+            y -= CELL_SIZE;
         }
     }
 
-    public static int[] generatePositions() {
-        int[] positions = new int[16];
-        Random rdm = new Random();
-        int position = 0;
-        while (position < 15){
-            boolean isInside = false;
-            int randNum = rdm.nextInt(1, 16);
-            for (int i = 0; i < positions.length; i++) {
-                if (randNum == positions[i]) {
-                    isInside = true;
-                    position--;
-                    break;
-                }
+    private static int[][] generatePositions() {
+        int[][] positions = new int[4][4];
+        int num = 1;
+        for (int i = 0; i < positions.length; i++) {
+            for (int j = 0; j < positions[i].length; j++) {
+                positions[i][j] = num++;
+                if (num == 16) num = 0;
             }
-            if (!isInside) positions[position] = randNum;
-            position++;
         }
         return positions;
+    }
+
+    private void shuffle() {
+        for (int i = 0; i < 100; i++) {
+            Random r = new Random();
+            int num = r.nextInt(4);
+    
+            switch (num) {
+                case 0 -> dx = -1;
+                case 1 -> dx = 1;
+                case 2 -> dy = -1;
+                case 3 -> dy = 1;
+            }
+            spostaNumeriMatrice();
+        }
+    }
+    
+    private boolean checkWin() {
+        int[][] positionsGiuste = new int[4][4];
+        int num = 1;
+        for (int i = 0; i < positionsGiuste.length; i++) {
+            for (int j = 0; j < positionsGiuste[i].length; j++) {
+                positionsGiuste[i][j] = num++;
+                if (num == 16) num = 0;
+            }
+        }
+        
+        for (int i = 0; i < positions.length; i++) {
+            for (int j = 0; j < positions[i].length; j++) {
+                if (positions[i][j] != positionsGiuste[i][j]) return false;
+            }
+        }
+        return true;
     }
 
     public static void main(String[] args) {
