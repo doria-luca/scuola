@@ -1,5 +1,7 @@
 package OOP;
 
+import java.util.Locale;
+
 public class Digitale extends Prodotto implements Scontabile, Spedibile{
     public Digitale(String nome, double prezzo) {
         super(nome, prezzo);
@@ -7,7 +9,7 @@ public class Digitale extends Prodotto implements Scontabile, Spedibile{
 
     @Override
     public String toString() {
-        return "Prodotto: " + this.nome + " - Prezzo: " + String.format("%.2f", this.prezzo) + " - Tipo: Digitale";
+        return "Prodotto: " + this.nome + " - Prezzo: " + String.format(Locale.US, "%.2f", this.prezzo) + " - Tipo: Digitale";
     }
 
     @Override

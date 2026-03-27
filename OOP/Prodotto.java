@@ -1,7 +1,7 @@
 package OOP;
 
 public abstract class Prodotto {
-    protected String nome;
+    protected final String nome;
     protected double prezzo;
     public Prodotto(String nome, double prezzo) {
         this.nome = nome;
