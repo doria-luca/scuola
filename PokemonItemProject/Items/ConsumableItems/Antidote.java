@@ -6,8 +6,8 @@ import PokemonItemProject.Pokemons.Pokemon;
 import PokemonItemProject.Pokemons.Status;
 
 public class Antidote extends Item implements ConsumableItem{
-    public Antidote(String name, String description, int quantity, int stack) {
-        super(name, description, quantity, stack);
+    public Antidote(String name, String description, int quantity, int stackSize) {
+        super(name, description, quantity, stackSize);
     }
 
     @Override

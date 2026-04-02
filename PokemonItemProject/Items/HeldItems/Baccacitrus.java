@@ -6,8 +6,8 @@ import PokemonItemProject.Pokemons.Pokemon;
 
 public class Baccacitrus extends Item implements HeldItem{
     protected int heal = 30;
-    public Baccacitrus(String name, String description, int quantity, int stack) {
-        super(name, description, quantity, stack);
+    public Baccacitrus(String name, String description, int quantity, int stackSize) {
+        super(name, description, quantity, stackSize);
     }
 
     @Override

@@ -6,8 +6,8 @@ import PokemonItemProject.Pokemons.Pokemon;
 import PokemonItemProject.Pokemons.Status;
 
 public class Revive extends Item implements ConsumableItem{
-    public Revive(String name, String description, int quantity, int stack) {
-        super(name, description, quantity, stack);
+    public Revive(String name, String description, int quantity, int stackSize) {
+        super(name, description, quantity, stackSize);
     }
 
     @Override

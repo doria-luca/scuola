@@ -5,8 +5,8 @@ import PokemonItemProject.Items.Types.HeldItem;
 import PokemonItemProject.Pokemons.Pokemon;
 
 public class Focalnastro extends Item implements HeldItem{
-    public Focalnastro(String name, String description, int quantity, int stack) {
-            super(name, description, quantity, stack);
+    public Focalnastro(String name, String description, int quantity, int stackSize) {
+            super(name, description, quantity, stackSize);
         }
     
     @Override

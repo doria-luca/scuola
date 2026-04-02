@@ -7,8 +7,8 @@ import PokemonItemProject.Pokemons.Pokemon;
 public class AttackBoost extends Item implements HybrydItem{
     protected int playerBoost = 10;
     protected int pokemonBoost = 15;
-    public AttackBoost(String name, String description, int quantity, int stack) {
-        super(name, description, quantity, stack);
+    public AttackBoost(String name, String description, int quantity, int stackSize) {
+        super(name, description, quantity, stackSize);
     }
 
     @Override

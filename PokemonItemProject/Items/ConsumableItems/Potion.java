@@ -6,8 +6,8 @@ import PokemonItemProject.Pokemons.Pokemon;
 
 public class Potion extends Item implements ConsumableItem {
     protected int heal = 20;
-    public Potion(String name, String description, int quantity, int stack) {
-        super(name, description, quantity, stack);
+    public Potion(String name, String description, int quantity, int stackSize) {
+        super(name, description, quantity, stackSize);
     }
     
     @Override
