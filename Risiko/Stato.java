@@ -1,29 +1,22 @@
-package Capolavoro;
+package Risiko;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Stato {
     private final String nome;
-    private final SimboloCarta simboloCarta;
     private List<Stato> statiConfinanti;
     private Colore whoHasIt;
     private int armateSuEsso;
-
-    public Stato(String nome, SimboloCarta simboloCarta, Colore whoHasIt, int armateSuEsso) {
+    public Stato(String nome, Colore whoHasIt, int armateSuEsso) {
         this.nome = nome;
-        this.simboloCarta = simboloCarta;
-        this.statiConfinanti = new ArrayList();
+        this.statiConfinanti = new ArrayList<>();
         this.whoHasIt = whoHasIt;
         this.armateSuEsso = armateSuEsso;
     }
 
     public String getNome() {
         return nome;
-    }
-
-    public SimboloCarta getSimboloCarta() {
-        return simboloCarta;
     }
 
     public List<Stato> getStatiConfinanti() {

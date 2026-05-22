@@ -1,4 +1,4 @@
-package Capolavoro;
+package Risiko;
 
 public enum Colore {
     Giallo,

@@ -1,4 +1,4 @@
-package Capolavoro;
+package Risiko;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ public class Continente {
     
     public Continente(String nome, int armateCheDa) {
         this.nome = nome;
-        this.statiInEsso = new ArrayList();
+        this.statiInEsso = new ArrayList<>();
         this.armateCheDa = armateCheDa;
         this.whoHasIt = checkWhoHasIt();
     }
@@ -21,24 +21,12 @@ public class Continente {
         int[] contatore = new int[6];
         for (Stato stato : statiInEsso) {
             switch (stato.getWhoHasIt()) {
-                case Colore.Giallo:
-                    contatore[0]++;
-                    break;
-                case Colore.Blu:
-                    contatore[1]++;
-                    break;
-                case Colore.Verde:
-                    contatore[2]++;
-                    break;
-                case Colore.Rosso:
-                    contatore[3]++;
-                    break;
-                case Colore.Viola:
-                    contatore[4]++;
-                break;
-                case Colore.Nero:
-                    contatore[5]++;
-                    break;
+                case Colore.Giallo -> contatore[0]++;
+                case Colore.Blu -> contatore[1]++;
+                case Colore.Verde -> contatore[2]++;
+                case Colore.Rosso -> contatore[3]++;
+                case Colore.Viola -> contatore[4]++;
+                case Colore.Nero -> contatore[5]++;
             }
         }
         for (int i = 0; i < contatore.length; i++) {
