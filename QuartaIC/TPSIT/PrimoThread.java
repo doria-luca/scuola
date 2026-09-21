@@ -4,7 +4,7 @@ public class PrimoThread extends Thread {
     @Override 
     public void run() {
         for (int i = 0; i < 10; i++) {
-            System.out.println("Sono il primo thread");
+            System.out.println(getName() + " " + i);
         }
     }
 }
