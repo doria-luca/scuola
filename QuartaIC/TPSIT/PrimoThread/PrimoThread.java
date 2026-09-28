@@ -1,4 +1,4 @@
-package QuartaIC.TPSIT;
+package QuartaIC.TPSIT.PrimoThread;
 
 public class PrimoThread extends Thread {
     @Override 

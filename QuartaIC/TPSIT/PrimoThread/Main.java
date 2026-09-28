@@ -1,4 +1,4 @@
-package QuartaIC.TPSIT;
+package QuartaIC.TPSIT.PrimoThread;
 
 public class Main {
     public static void main(String[] args) {
