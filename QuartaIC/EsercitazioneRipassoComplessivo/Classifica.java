@@ -4,27 +4,22 @@ public class Classifica<T extends Classificabile> {
 
     public Classificabile[] top = new Classificabile[5];
 
-    public boolean inserisciNuovoElemento(Classifica<T> c, T elemento, int posizione){
+    public boolean inserisciNuovoElemento(T elemento, int posizione){
         if (posizione < 0 || posizione > 4) return false;
-        if (c.top[posizione] == null){
-            c.top[posizione] = elemento;
-            return false;
-        }
-        if (posizione != 4){
-            for (int i = c.top.length - 1; posizione < i; i--) {
-                c.top[i] = c.top[i - 1];
-            }
-        }  
-        c.top[posizione] = elemento;
-        return true;
+        boolean rimosso = top[top.length - 1] != null;
+        for (int i = top.length - 1; posizione < i; i--) {
+            top[i] = top[i - 1];
+        } 
+        top[posizione] = elemento;
+        return rimosso;
     }
 
-    public void rimuoviElemento(Classifica<T> c, T elemento, int posizione){
+    public void rimuoviElemento(T elemento, int posizione){
         if (posizione < 0 || posizione > 4)return;
-        for (int i = posizione; i < top.length - 2; i++) {
-            c.top[i + 1] = c.top[i];
+        for (int i = posizione; i < top.length - 1; i++) {
+            top[i] = top[i + 1];
         }
-        c.top[posizione] = null;
+        top[top.length - 1] = null;
     }
 
     public void primoElemento(Classifica<T> c){
@@ -35,5 +30,4 @@ public class Classifica<T extends Classificabile> {
         
         return -1;
     }
-
 }

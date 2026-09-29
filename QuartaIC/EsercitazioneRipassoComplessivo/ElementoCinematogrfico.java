@@ -1,6 +1,6 @@
 package QuartaIC.EsercitazioneRipassoComplessivo;
 
-public class ElementoCinematogrfico extends ElementoGenerico implements Classificabile{
+public class ElementoCinematogrfico extends ElementoGenerico {
     private final int annoUscita;
     private final String nomeRegista;
     private final String nomeAttore;

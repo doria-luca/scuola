@@ -1,6 +1,6 @@
 package QuartaIC.EsercitazioneRipassoComplessivo;
 
-public class ElementoMusicale extends ElementoGenerico implements Classificabile{
+public class ElementoMusicale extends ElementoGenerico {
     private final String nomeArtista;
     private int numeroTracce;
     public ElementoMusicale(String titolo, String nomeArtista, int numeroTracce) {

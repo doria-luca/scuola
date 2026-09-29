@@ -1,6 +1,6 @@
 package QuartaIC.EsercitazioneRipassoComplessivo;
 
-public class ElementoLetterario extends ElementoGenerico implements Classificabile{
+public class ElementoLetterario extends ElementoGenerico {
     private final String nomeAutore;
     private final int numeroPagine;
     private final int codiceISBN;

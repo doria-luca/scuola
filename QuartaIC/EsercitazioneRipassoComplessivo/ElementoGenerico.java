@@ -1,6 +1,6 @@
 package QuartaIC.EsercitazioneRipassoComplessivo;
 
-public class ElementoGenerico{
+public class ElementoGenerico implements Classificabile{
     private String titolo;
 
     public ElementoGenerico(String titolo) {
