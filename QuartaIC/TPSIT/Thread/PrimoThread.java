@@ -1,8 +1,10 @@
 package QuartaIC.TPSIT.Thread;
 
 public class PrimoThread extends Thread {
+    private String nome;
     public Contatore contatore;
-    public PrimoThread(Contatore contatore) {
+    public PrimoThread(String nome, Contatore contatore) {
+        this.nome = nome;
         this.contatore = contatore;
     }
 
@@ -10,7 +12,7 @@ public class PrimoThread extends Thread {
     public void run() {
         for (int i = 0; i < 1000; i++) {
             contatore.incrementa();
-            System.out.println("T: " + contatore.getContatore());
+            System.out.println(this.nome + ": " + contatore.getContatore());
         }
     }
 
