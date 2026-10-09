@@ -17,9 +17,6 @@ public class Main {
         Server server2 = new Server(250);
         FiltroConsumoEccessivo filtro1 = new FiltroConsumoEccessivo(200) {
         StampaComputer stampa1 = new StampaComputer();
-        
-        
-        
         };
     }
 }

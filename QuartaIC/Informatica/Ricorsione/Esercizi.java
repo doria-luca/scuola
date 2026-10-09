@@ -1,4 +1,4 @@
-package QuartaIC.Ricorsione;
+package QuartaIC.Informatica.Ricorsione;
 
 public class Esercizi
 {

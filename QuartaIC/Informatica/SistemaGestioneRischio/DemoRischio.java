@@ -1,4 +1,4 @@
-package QuartaIC.SistemaGestioneRischio;
+package QuartaIC.Informatica.SistemaGestioneRischio;
 /*
 Interfaccia Verificabile.
 Questo elemento non va modificato ma va utilizzato all'interno del codice
