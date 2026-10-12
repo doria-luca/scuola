@@ -1,4 +1,4 @@
-package QuartaIC.ElencoMultiservizio;
+package QuartaIC.Informatica.ElencoMultiservizio;
 
 public class RichiestaGenerica implements  MeccanismoDiElaborazionePrioritaria{
     private String codiceIdentificativo;

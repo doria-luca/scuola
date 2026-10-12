@@ -1,4 +1,4 @@
-package QuartaIC.ElencoMultiservizio;
+package QuartaIC.Informatica.ElencoMultiservizio;
 
 public class StrumentazioneDaLaboratorio extends RichiestaGenerica{
     private String categoria;

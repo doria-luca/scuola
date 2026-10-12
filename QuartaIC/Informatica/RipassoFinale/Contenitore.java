@@ -1,4 +1,4 @@
-package QuartaIC.RipassoFinale;
+package QuartaIC.Informatica.RipassoFinale;
 
 public interface Contenitore<T> {
     void inserisciElemento(T aggiungi);

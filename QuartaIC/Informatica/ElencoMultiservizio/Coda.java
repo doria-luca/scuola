@@ -1,4 +1,4 @@
-package QuartaIC.ElencoMultiservizio;
+package QuartaIC.Informatica.ElencoMultiservizio;
 
 public class Coda <T extends MeccanismoDiElaborazionePrioritaria> {
     private MeccanismoDiElaborazionePrioritaria[] coda = new MeccanismoDiElaborazionePrioritaria[5];

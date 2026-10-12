@@ -1,4 +1,4 @@
-package QuartaIC.RipassoFinale;
+package QuartaIC.Informatica.RipassoFinale;
 
 public class FiltroConsumoEccessivo implements Filtro<Dispositivo>{
     private int soglia;

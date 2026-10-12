@@ -1,4 +1,4 @@
-package QuartaIC.RipassoFinale;
+package QuartaIC.Informatica.RipassoFinale;
 
 public class Computer extends Dispositivo {
     public Computer(int consumo) {

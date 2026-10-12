@@ -1,4 +1,4 @@
-package QuartaIC.ElencoMultiservizio;
+package QuartaIC.Informatica.ElencoMultiservizio;
 
 public class Veicolo extends RichiestaGenerica{
     private String targa;

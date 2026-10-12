@@ -1,4 +1,4 @@
-package QuartaIC.RipassoFinale;
+package QuartaIC.Informatica.RipassoFinale;
 
 import java.util.NoSuchElementException;
 

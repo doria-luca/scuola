@@ -1,4 +1,4 @@
-package QuartaIC.RipassoFinale;
+package QuartaIC.Informatica.RipassoFinale;
 
 public class CalcolatoreDispositivi {
     public static int sommaConsumi(Cella<? extends Dispositivo> c1, Cella<? extends Dispositivo> c2){

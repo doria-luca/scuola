@@ -1,4 +1,4 @@
-package QuartaIC.RipassoFinale;
+package QuartaIC.Informatica.RipassoFinale;
 
 public class StampaComputer implements Elaboratore<Computer>{
     public StampaComputer() {

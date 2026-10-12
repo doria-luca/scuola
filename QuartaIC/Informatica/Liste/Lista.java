@@ -1,4 +1,4 @@
-package QuartaIC.Liste;
+package QuartaIC.Informatica.Liste;
 
 public class Lista<T> {
     private class Nodo {
