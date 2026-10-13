@@ -45,11 +45,43 @@ public class Lista<T> {
     }
 
     public T get(int i){
-        if (i < 0 || this.length() <= i) new IndexOutOfBoundsException();
+        if (i < 0 || i >= this.length()) new IndexOutOfBoundsException();
         Nodo scan = this.testa;
         for (int j = 0; j < i; j++) {
             scan = scan.getSucc();
         }
         return scan.getDato();
+    }
+
+    public void insert(T dato, int i){
+        if (i < 0 || i > this.length()) new IndexOutOfBoundsException();
+        if (i == 0){
+            Nodo n = new Nodo(dato, this.testa);
+            this.testa = n;
+        }
+        else {
+            Nodo scan = this.testa;
+            for (int j = 0; j < this.length(); j++) {
+                scan = scan.getSucc();
+            }
+            Nodo n = new Nodo(dato, scan.getSucc());
+            scan.setSucc(n);
+        }
+    }
+
+    public void add(T dato){
+        insert(dato, this.length());
+    }
+
+    public void remove(int i){
+        if (i < 0 || i >= this.length()) new IndexOutOfBoundsException();
+        if (i == 0) this.testa = testa.getSucc();
+        else {
+            Nodo scan = this.testa;
+            for (int j = 0; j < i; j++) {
+                scan = scan.getSucc();
+            }
+            scan.setSucc(scan.getSucc().getSucc());
+        }
     }
 }
