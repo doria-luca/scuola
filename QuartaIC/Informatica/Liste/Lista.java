@@ -1,7 +1,7 @@
 package QuartaIC.Informatica.Liste;
 
 public class Lista<T> {
-    private class Nodo {
+    protected  class Nodo {
         private final T dato;
         private Nodo succ;
 
@@ -28,7 +28,7 @@ public class Lista<T> {
         }
     }
 
-    private Nodo testa;
+    protected Nodo testa;
 
     public Lista() {
         this.testa = null;
@@ -83,5 +83,14 @@ public class Lista<T> {
             }
             scan.setSucc(scan.getSucc().getSucc());
         }
+    }
+
+    public void stampaLista(){
+        Nodo temp = this.testa;
+        for (int i = 0; i < this.length(); i++) {
+            System.out.print(temp.getDato() + " ");
+            temp = temp.getSucc();
+        }
+        System.out.println();
     }
 }
