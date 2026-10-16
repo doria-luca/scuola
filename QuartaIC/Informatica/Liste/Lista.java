@@ -45,7 +45,7 @@ public class Lista<T> {
     }
 
     public T get(int i){
-        if (i < 0 || i >= this.length()) new IndexOutOfBoundsException();
+        if (i < 0 || i >= this.length()) throw new IndexOutOfBoundsException();
         Nodo scan = this.testa;
         for (int j = 0; j < i; j++) {
             scan = scan.getSucc();
@@ -54,7 +54,8 @@ public class Lista<T> {
     }
 
     public void insert(T dato, int i){
-        if (i < 0 || i > this.length()) new IndexOutOfBoundsException();
+        if (this instanceof SortedList) throw new MetodoNonUtilizzabile("Questo metodo è per le liste normali");
+        if (i < 0 || i > this.length()) throw new IndexOutOfBoundsException();
         if (i == 0){
             Nodo n = new Nodo(dato, this.testa);
             this.testa = n;
@@ -74,7 +75,7 @@ public class Lista<T> {
     }
 
     public void remove(int i){
-        if (i < 0 || i >= this.length()) new IndexOutOfBoundsException();
+        if (i < 0 || i >= this.length()) throw new IndexOutOfBoundsException();
         if (i == 0) this.testa = testa.getSucc();
         else {
             Nodo scan = this.testa;

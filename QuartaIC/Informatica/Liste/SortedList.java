@@ -1,8 +1,7 @@
 package QuartaIC.Informatica.Liste;
 
 public class SortedList<T extends Comparable<T>> extends Lista<T>{
-    @Override 
-    public void insert(T dato, int i){
+    public void insert(T dato){
         if (this.testa == null) {
             this.testa = new Nodo(dato);
             return;
@@ -17,5 +16,10 @@ public class SortedList<T extends Comparable<T>> extends Lista<T>{
         Nodo nuovo = new Nodo(dato, temp1);
         if (temp1 != this.testa) temp2.setSucc(nuovo);
         else this.testa = nuovo;
+    }
+
+    @Override 
+    public void add(T dato){
+        insert(dato);
     }
 }
