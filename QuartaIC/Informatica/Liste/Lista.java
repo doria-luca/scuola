@@ -1,6 +1,8 @@
 package QuartaIC.Informatica.Liste;
 
-public class Lista<T> {
+import java.util.Iterator;
+
+public class Lista<T> implements Iterable<T>{
     protected  class Nodo {
         private final T dato;
         private Nodo succ;
@@ -28,6 +30,31 @@ public class Lista<T> {
         }
     }
 
+    protected class Iteratore implements Iterator<T> {
+        private Nodo cursore;
+
+        public Iteratore(){
+            cursore = testa;
+        }
+        
+        @Override
+        public boolean hasNext() {
+            return cursore != null;
+        }
+
+        @Override
+        public T next() {
+            T temp = cursore.getDato();
+            cursore = cursore.getSucc();
+            return temp;
+        }
+    }
+
+    @Override 
+    public Iterator<T> iterator() {
+        return new Iteratore();
+    }
+
     protected Nodo testa;
 
     public Lista() {
@@ -45,7 +72,8 @@ public class Lista<T> {
     }
 
     public T get(int i){
-        if (i < 0 || i >= this.length()) throw new IndexOutOfBoundsException();
+        int l = this.length();
+        if (i < 0 || i >= l) throw new IndexOutOfBoundsException();
         Nodo scan = this.testa;
         for (int j = 0; j < i; j++) {
             scan = scan.getSucc();
@@ -54,15 +82,15 @@ public class Lista<T> {
     }
 
     public void insert(T dato, int i){
-        if (this instanceof SortedList) throw new MetodoNonUtilizzabile("Questo metodo è per le liste normali");
-        if (i < 0 || i > this.length()) throw new IndexOutOfBoundsException();
+        int l = this.length();
+        if (i < 0 || i > l) throw new IndexOutOfBoundsException();
         if (i == 0){
             Nodo n = new Nodo(dato, this.testa);
             this.testa = n;
         }
         else {
             Nodo scan = this.testa;
-            for (int j = 0; j < this.length(); j++) {
+            for (int j = 0; j < l; j++) {
                 scan = scan.getSucc();
             }
             Nodo n = new Nodo(dato, scan.getSucc());
@@ -75,7 +103,8 @@ public class Lista<T> {
     }
 
     public void remove(int i){
-        if (i < 0 || i >= this.length()) throw new IndexOutOfBoundsException();
+        int l = this.length();
+        if (i < 0 || i >= l) throw new IndexOutOfBoundsException();
         if (i == 0) this.testa = testa.getSucc();
         else {
             Nodo scan = this.testa;
@@ -86,12 +115,27 @@ public class Lista<T> {
         }
     }
 
-    public void stampaLista(){
-        Nodo temp = this.testa;
-        for (int i = 0; i < this.length(); i++) {
-            System.out.print(temp.getDato() + " ");
-            temp = temp.getSucc();
+    protected void swap(int pos1, int pos2) {
+        Nodo temp1 = null, temp2 = null, temp3 = testa;
+        for (int i = 0; i < pos2; i++) {
+            temp1 = temp2;
+            temp2 = temp3;
+            temp3 = temp3.getSucc();
         }
+        if (temp1 == null) {
+            temp2.setSucc(temp3.getSucc());
+            temp3.setSucc(temp2);
+            testa = temp3;
+        }
+        else {
+            temp1.setSucc(temp3);
+            temp2.setSucc(temp3.getSucc());
+            temp3.setSucc(temp2);
+        }
+    }
+
+    public void stampaLista(){
+        this.forEach(t -> System.out.print(t + " "));
         System.out.println();
     }
 }
