@@ -2,7 +2,7 @@ package QuartaIC.Informatica.Liste;
 
 import java.util.Iterator;
 
-public class Lista<T> implements Iterable<T>{
+public class List<T> implements Iterable<T>{
     protected  class Nodo {
         private final T dato;
         private Nodo succ;
@@ -57,7 +57,7 @@ public class Lista<T> implements Iterable<T>{
 
     protected Nodo testa;
 
-    public Lista() {
+    public List() {
         this.testa = null;
     }
 
@@ -81,20 +81,21 @@ public class Lista<T> implements Iterable<T>{
         return scan.getDato();
     }
 
-    public void insert(T dato, int i){
+    public void insert(T elemento, int p) {
         int l = this.length();
-        if (i < 0 || i > l) throw new IndexOutOfBoundsException();
-        if (i == 0){
-            Nodo n = new Nodo(dato, this.testa);
-            this.testa = n;
+        if (p < 0 || p > l) {
+            throw new IndexOutOfBoundsException("Posizione " + p + " fuori dai limiti");
+        }
+        else if (p == 0) {
+            this.testa = new Nodo(elemento, this.testa);
         }
         else {
             Nodo scan = this.testa;
-            for (int j = 0; j < l; j++) {
+            for (int i = 0; i < p - 1; i++) {
                 scan = scan.getSucc();
             }
-            Nodo n = new Nodo(dato, scan.getSucc());
-            scan.setSucc(n);
+            Nodo nuovo = new Nodo(elemento, scan.getSucc());
+            scan.setSucc(nuovo);
         }
     }
 
@@ -135,7 +136,6 @@ public class Lista<T> implements Iterable<T>{
     }
 
     public void stampaLista(){
-        this.forEach(t -> System.out.print(t + " "));
-        System.out.println();
+        this.forEach(t -> System.out.println(t + " "));
     }
 }

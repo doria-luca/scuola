@@ -1,6 +1,6 @@
 package QuartaIC.Informatica.Liste;
 
-public class SortedList<T extends Comparable<T>> extends Lista<T>{
+public class SortedList<T extends Comparable<T>> extends List<T>{
     private boolean isSorted;
     public SortedList() {
         super();
@@ -18,7 +18,7 @@ public class SortedList<T extends Comparable<T>> extends Lista<T>{
         this.isSorted = false;
         super.add(element);
     }
-    
+
     public void insertSorted(T element) {
         if (!this.isSorted) sort();
         int l = this.length();
