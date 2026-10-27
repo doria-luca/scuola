@@ -19,7 +19,7 @@ public class Main {
             threads[i].start();
         }
 
-        System.err.println("Pacchi Iniziali: " + pacchi.length);
+        System.out.println("Pacchi iniziali: " + pacchi.length);
         System.out.println("Pacchi assegnati: " + azienda.getPacchiAssegnati().get());
         System.out.println("Pacchi disponibili: " + azienda.getPacchiDisponibili().get());
         System.out.println("Richieste da operatori: " + azienda.getRichiesteDaOperatori().get());
