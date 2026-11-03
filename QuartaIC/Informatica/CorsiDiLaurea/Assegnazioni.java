@@ -33,24 +33,24 @@ public class Assegnazioni {
     public void aggiungiStudente(String nomeStudente, String titoloTesi){
         Tesi t = new Tesi(titoloTesi);
         laureandi.add(new Studente(nomeStudente, t));
-        if (!trovaTesi(titoloTesi)) tesi.add(t);
+        if (trovaTesi(titoloTesi) == null) tesi.add(t);
     }
 
     public void laureato(String nomeStudente){
         
     }
 
-    public boolean trovaTesi (String titoloTesi){
+    public Tesi trovaTesi (String titoloTesi){
         for (Tesi x : tesi) {
-            if (titoloTesi.equals(x.getTitolo())) return true;
+            if (titoloTesi.equals(x.getTitolo())) return x;
         }
-        return false;
+        return null;
     }
 
-    public boolean trovaLaureando(String nomeStudente){
-        for (Studente x: laureandi) {
-            if (nomeStudente.equals(x.getNome())) return true;
+    public Studente trovaLaureando(String nomeStudente){
+        for (Studente x : laureandi) {
+            if (nomeStudente.equals(x.getNome())) return x;
         }
-        return false;
+        return null;
     }
 }
