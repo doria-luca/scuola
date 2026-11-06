@@ -1,6 +1,8 @@
 package QuartaIC.Informatica.DoubleLinkedList;
 
 import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.function.Function;
 
 public class DoubleLinkedList<T> implements Iterable<T> {
     protected  class Nodo {
@@ -86,6 +88,10 @@ public class DoubleLinkedList<T> implements Iterable<T> {
         this.testa = null;
         this.coda = null;
         this.length = 0;
+    }
+
+    protected int getPuntoMedio(){
+        return (this.length + 1) / 2;
     }
 
     public T get(int position){
@@ -199,13 +205,62 @@ public class DoubleLinkedList<T> implements Iterable<T> {
     }
 
     public void remove(T element) {
-        remove(indexOf(element));
+        Nodo scan1 = this.testa;
+        Nodo scan2 = this.coda;
+        int index = 0;
+        boolean found = false;
+        for (int i = 0; i < getPuntoMedio(); i++) {
+            if (scan1.getDato().equals(element)) {
+                index = i;
+                found = true;
+                break;
+            }
+            else if (scan2.getDato().equals(element)) {
+                index = length - i - 1;
+                found = true;
+                break;
+            }
+            scan1 = scan1.getSucc();
+            scan2 = scan2.getPrec();
+        }
+        if (!found) throw new IllegalArgumentException("L' elemento " + element + " non è nella lista");
+        if (length == 1) {
+            this.testa = null;
+            this.coda = null;
+        }
+
+        else if (length == 2) {
+            if (index == 0) {
+                this.coda.setPrec(null);
+                this.testa = coda;
+            }
+            else {
+                this.testa.setSucc(null);
+                this.coda = testa;
+            }
+        }
+
+        else if (index == 0) {
+            this.testa = this.testa.getSucc();
+            this.testa.setPrec(null);
+        }
+        
+        else if (index == length - 1) {
+            this.coda = this.coda.getPrec();
+            this.coda.setSucc(null);
+        }
+
+        else {
+            Nodo scan = (index < getPuntoMedio()) ? scan1 : scan2;
+            scan.getPrec().setSucc(scan.getSucc());
+            scan.getSucc().setPrec(scan.getPrec());
+        }
     }
 
     public int indexOf(T element){
         Nodo scan1 = this.testa;
         Nodo scan2 = this.coda;
-        for (int i = 0; i < ((this.length % 2 == 1) ? (this.length / 2) + 1 : this.length / 2); i++) {
+        for (int i = 0; i < this.getPuntoMedio(); i++) {
             if (scan1.getDato().equals(element)) return i;
             else if (scan2.getDato().equals(element)) return this.length - i;
             scan1 = scan1.getSucc();
@@ -217,12 +272,64 @@ public class DoubleLinkedList<T> implements Iterable<T> {
     public boolean contains(T element){
         Nodo scan1 = this.testa;
         Nodo scan2 = this.coda;
-        for (int i = 0; i < ((this.length % 2 == 1) ? (this.length / 2) + 1 : this.length / 2); i++) {
+        for (int i = 0; i < this.getPuntoMedio(); i++) {
             if (scan1.getDato().equals(element) || scan2.getDato().equals(element)) return true;
             scan1 = scan1.getSucc();
             scan2 = scan2.getPrec();
         }
         return false;
+    }
+
+     public void swapConsecutive(int position) {
+        if (position < 0 || position >= length) {
+            throw new IndexOutOfBoundsException("Posizione " + position + " fuori dai limiti");
+        }
+
+        if (position + 1 == length) {
+            return;
+        }
+        
+        Nodo scan1;
+
+        if (position < getPuntoMedio()) {
+            scan1 = testa;
+            for (int i = 0; i < position; i++) {
+                scan1 = scan1.getSucc();
+            }
+        }
+        else {
+            scan1 = coda;
+            for (int i = length - 1; i > position; i--) {
+                scan1 = scan1.getPrec();
+            }
+        }
+
+        Nodo scan2 = scan1.getSucc();
+
+        if (scan1 == testa) {
+            testa = scan2;
+        }
+        else {
+            scan1.getPrec().setSucc(scan2);
+        }
+
+        if (scan2 == coda) {
+            coda = scan1;
+        }
+        else {
+            scan1.getPrec().setSucc(scan2);
+        }
+
+        scan1.setSucc(scan2.getSucc());
+        scan2.setSucc(scan1);
+        scan2.setPrec(scan1.getPrec());
+        scan1.setPrec(scan2);
+    }
+
+    public <E> DoubleLinkedList<E> map(Function<T, E> f) {
+        DoubleLinkedList<E> newList = new DoubleLinkedList<>();
+        forEach(e -> newList.add(f.apply(e)));
+        return newList;
     }
 
     public void print(){
@@ -232,6 +339,10 @@ public class DoubleLinkedList<T> implements Iterable<T> {
 
     public void printLine(){
         this.forEach(t -> System.out.println(t + " "));
+    }
+
+    public int length() {
+        return this.length;
     }
 
     public static void main(String[] args) {
