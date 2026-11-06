@@ -1,7 +1,6 @@
 package QuartaIC.Informatica.DoubleLinkedList;
 
 import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.function.Function;
 
 public class DoubleLinkedList<T> implements Iterable<T> {
@@ -95,7 +94,7 @@ public class DoubleLinkedList<T> implements Iterable<T> {
     }
 
     public T get(int position){
-        if (position < 0 || position >= this.length) throw new IndexOutOfBoundsException();
+        if (position < 0 || position >= this.length) throw new IndexOutOfBoundsException("Posizione " + position + " fuori dai limiti");
         else if (position == 0) return this.testa.getDato();
         else if (position == this.length - 1) return  this.coda.getDato();
         else {
@@ -117,7 +116,7 @@ public class DoubleLinkedList<T> implements Iterable<T> {
     }
 
     public void insert(T elemento, int position) {
-        if (position < 0 || position > this.length) throw new IndexOutOfBoundsException();
+        if (position < 0 || position > this.length) throw new IndexOutOfBoundsException("Posizione " + position + " fuori dai limiti");
         else if (this.length == 0) {
             this.testa = new Nodo(elemento);
             this.coda = this.testa;
@@ -161,7 +160,7 @@ public class DoubleLinkedList<T> implements Iterable<T> {
     }
 
     public void remove(int position) {
-        if (position < 0 || position >= this.length) throw new IndexOutOfBoundsException();
+        if (position < 0 || position >= this.length) throw new IndexOutOfBoundsException("Posizione " + position + " fuori dai limiti");
         else if (this.length == 1) {
             this.testa = null;
             this.testa = null;
@@ -280,46 +279,40 @@ public class DoubleLinkedList<T> implements Iterable<T> {
         return false;
     }
 
-     public void swapConsecutive(int position) {
-        if (position < 0 || position >= length) {
+    public void swapConsecutive(int position) {
+        if (position < 0 || position >= this.length) {
             throw new IndexOutOfBoundsException("Posizione " + position + " fuori dai limiti");
         }
 
-        if (position + 1 == length) {
+        if (position + 1 == this.length) {
             return;
         }
-        
         Nodo scan1;
-
-        if (position < getPuntoMedio()) {
-            scan1 = testa;
+        if (position < this.getPuntoMedio()) {
+            scan1 = this.testa;
             for (int i = 0; i < position; i++) {
                 scan1 = scan1.getSucc();
             }
         }
         else {
-            scan1 = coda;
-            for (int i = length - 1; i > position; i--) {
+            scan1 = this.coda;
+            for (int i = this.length - 1; i > position; i--) {
                 scan1 = scan1.getPrec();
             }
         }
-
         Nodo scan2 = scan1.getSucc();
-
-        if (scan1 == testa) {
-            testa = scan2;
+        if (scan1 == this.testa) {
+            this.testa = scan2;
         }
         else {
             scan1.getPrec().setSucc(scan2);
         }
-
-        if (scan2 == coda) {
-            coda = scan1;
+        if (scan2 == this.coda) {
+            this.coda = scan1;
         }
         else {
             scan1.getPrec().setSucc(scan2);
         }
-
         scan1.setSucc(scan2.getSucc());
         scan2.setSucc(scan1);
         scan2.setPrec(scan1.getPrec());

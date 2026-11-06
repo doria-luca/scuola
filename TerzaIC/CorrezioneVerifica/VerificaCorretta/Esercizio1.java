@@ -1,4 +1,4 @@
-package CorrezioneVeriica.VerificaCorretta;
+package CorrezioneVerifica.VerificaCorretta;
 
 public class Esercizio1 {
     public static int upperBound(double[] array, double target) {

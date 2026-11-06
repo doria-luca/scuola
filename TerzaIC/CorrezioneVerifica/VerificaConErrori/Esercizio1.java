@@ -1,3 +1,4 @@
+package CorrezioneVerifica.VerificaConErrori;
 public class Esercizio1 {
     public static int upperBound(double[] array, double target, double kmPerLitro){
         int cittaVisitabili = 1;

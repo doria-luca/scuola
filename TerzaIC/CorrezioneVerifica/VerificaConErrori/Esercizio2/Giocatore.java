@@ -1,4 +1,4 @@
-package Esercizio2;
+package CorrezioneVerifica.VerificaConErrori.Esercizio2;
 
 import java.util.Arrays;
 
