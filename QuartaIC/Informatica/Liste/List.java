@@ -1,6 +1,7 @@
 package QuartaIC.Informatica.Liste;
 
 import java.util.Iterator;
+import java.util.function.Function;
 
 public class List<T> implements Iterable<T>{
     protected  class Nodo {
@@ -56,24 +57,19 @@ public class List<T> implements Iterable<T>{
     }
 
     protected Nodo testa;
+    protected int length;
 
     public List() {
         this.testa = null;
+        this.length = 0;
     }
-
-    public int length() {
-        int l = 0;
-        Nodo scan = this.testa;
-        while(scan != null) {
-            l++;
-            scan = scan.getSucc();
-        }
-        return l;
+    
+    public boolean isEmpty(){
+        return this.length == 0;
     }
 
     public T get(int i){
-        int l = this.length();
-        if (i < 0 || i >= l) throw new IndexOutOfBoundsException();
+        if (i < 0 || i >= this.length) throw new IndexOutOfBoundsException("Posizione " + i + " fuori dai limiti");
         Nodo scan = this.testa;
         for (int j = 0; j < i; j++) {
             scan = scan.getSucc();
@@ -82,8 +78,7 @@ public class List<T> implements Iterable<T>{
     }
 
     public void insert(T elemento, int p) {
-        int l = this.length();
-        if (p < 0 || p > l) {
+        if (p < 0 || p > this.length) {
             throw new IndexOutOfBoundsException("Posizione " + p + " fuori dai limiti");
         }
         else if (p == 0) {
@@ -97,26 +92,65 @@ public class List<T> implements Iterable<T>{
             Nodo nuovo = new Nodo(elemento, scan.getSucc());
             scan.setSucc(nuovo);
         }
+        this.length++;
     }
 
     public void add(T dato){
-        insert(dato, this.length());
+        insert(dato, this.length);
     }
 
-    public void remove(int i){
-        int l = this.length();
-        if (i < 0 || i >= l) throw new IndexOutOfBoundsException();
-        if (i == 0) this.testa = testa.getSucc();
+    public void remove(int p) {
+        if (p < 0 || p >= length) {
+            throw new IndexOutOfBoundsException("Posizione " + p + " fuori dai limiti");
+        }
+        else if (p == 0) {
+            this.testa = this.testa.getSucc();
+        }
         else {
             Nodo scan = this.testa;
-            for (int j = 0; j < i; j++) {
+            for(int i = 0; i < p - 1; i++) {
                 scan = scan.getSucc();
             }
             scan.setSucc(scan.getSucc().getSucc());
         }
+        length--;
     }
 
-    protected void swap(int pos1, int pos2) {
+    public void remove(T element) {
+        Nodo scan1 = null;
+        Nodo scan2 = this.testa;
+        for(int i = 0; i < length; i++) {
+            if (scan2.getDato().equals(element)) {
+                if (i == 0) this.testa = this.testa.getSucc();
+                else scan1.setSucc(scan2.getSucc());
+                this.length--;
+                return;
+            }
+            scan1 = scan2;
+            scan2 = scan2.getSucc();
+        }
+    }
+
+    public boolean contains(T element) {
+        for (T e : this) {
+            if (e == element) return true;
+        }
+        return false;
+    }
+
+    public int indexOf(T element) {
+        int count = 0;
+        for (T e : this) {
+            if (e.equals(element)) return count;
+            else count++;
+        }
+        return -1;
+    }
+
+    public void swapConsecutive(int pos1) {
+        int pos2 = pos1 + 1;
+        if (pos1 < 0 || pos1 >= length) throw new IndexOutOfBoundsException("Posizione " + pos1 + " fuori dai limiti");
+        if (pos2 >= length) return;
         Nodo temp1 = null, temp2 = null, temp3 = testa;
         for (int i = 0; i < pos2; i++) {
             temp1 = temp2;
@@ -135,7 +169,46 @@ public class List<T> implements Iterable<T>{
         }
     }
 
-    public void stampaLista(){
+    public void swap(int pos1, int pos2) {
+        if (pos1 > pos2) throw new IllegalArgumentException("La prima posizione deve essere minore della seconda");
+        if (pos1 == pos2) return;
+        if (pos1 < 0 || pos1 >= length) throw new IndexOutOfBoundsException("Posizione " + pos1 + " fuori dai limiti");
+        if (pos2 < 0 || pos2 >= length) throw new IndexOutOfBoundsException("Posizione " + pos2 + " fuori dai limiti");
+        Nodo temp1 = null, temp2 = testa;
+        Nodo temp3 = null, temp4 = testa;
+        for (int i = 0; i < pos1; i++) {
+            temp1 = temp2;
+            temp2 = temp2.getSucc();
+        }
+        for (int i = 0; i < pos2; i++) {
+            temp3 = temp4;
+            temp4 = temp4.getSucc();
+        }
+        if (temp1 == null) testa = temp4;
+        else temp1.setSucc(temp4);
+        if (temp3 == temp2) {
+            temp2.setSucc(temp4.getSucc());
+            temp4.setSucc(temp2);
+        } else {
+            Nodo temp5 = temp2.getSucc();
+            temp2.setSucc(temp4.getSucc());
+            temp4.setSucc(temp5);
+            temp3.setSucc(temp2);
+        }
+    }
+
+    public <E> List<E> map(Function<T, E> f) {
+        List<E> newList = new List<>();
+        forEach(e -> newList.add(f.apply(e)));
+        return newList;
+    }
+
+    public void print() {
+        this.forEach(t -> System.out.print(t + " ") );
+        System.out.println("");
+    }
+
+    public void printLine(){
         this.forEach(t -> System.out.println(t + " "));
     }
 }

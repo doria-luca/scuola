@@ -1,4 +1,4 @@
-package QuartaIC.Informatica.DoubleLinkedList;
+package QuartaIC.Informatica.Liste;
 
 import java.util.Iterator;
 import java.util.function.Function;
@@ -91,6 +91,10 @@ public class DoubleLinkedList<T> implements Iterable<T> {
 
     protected int getPuntoMedio(){
         return (this.length + 1) / 2;
+    }
+
+    public boolean isEmpty(){
+        return this.length == 0;
     }
 
     public T get(int position){
@@ -227,7 +231,6 @@ public class DoubleLinkedList<T> implements Iterable<T> {
             this.testa = null;
             this.coda = null;
         }
-
         else if (length == 2) {
             if (index == 0) {
                 this.coda.setPrec(null);
@@ -238,22 +241,20 @@ public class DoubleLinkedList<T> implements Iterable<T> {
                 this.coda = testa;
             }
         }
-
         else if (index == 0) {
             this.testa = this.testa.getSucc();
             this.testa.setPrec(null);
         }
-        
         else if (index == length - 1) {
             this.coda = this.coda.getPrec();
             this.coda.setSucc(null);
         }
-
         else {
             Nodo scan = (index < getPuntoMedio()) ? scan1 : scan2;
             scan.getPrec().setSucc(scan.getSucc());
             scan.getSucc().setPrec(scan.getPrec());
         }
+        this.length--;
     }
 
     public int indexOf(T element){
@@ -336,18 +337,5 @@ public class DoubleLinkedList<T> implements Iterable<T> {
 
     public int length() {
         return this.length;
-    }
-
-    public static void main(String[] args) {
-        DoubleLinkedList<Integer> l = new DoubleLinkedList<>();
-        l.add(2);
-        l.add(3);
-        l.add(4);
-        l.add(5);
-        l.add(6);
-        l.add(7);
-        l.add(8);
-        l.add(9);
-        l.print();
     }
 }
