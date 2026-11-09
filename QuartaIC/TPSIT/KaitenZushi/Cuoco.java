@@ -1,7 +1,6 @@
 package QuartaIC.TPSIT.KaitenZushi;
 
-public class Cuoco {
-    private static final String[] NOMI_PIATTI = {"Pasta", "Pizza", "Patatine Fritte"};
+public class Cuoco implements Runnable{
 
     private String nome;
     private Ristorante ristorante;
@@ -17,14 +16,14 @@ public class Cuoco {
     public Ristorante getRistorante() {
         return ristorante;
     }
-    
-    public void creaPiatto(){
-        if (ristorante.getPiattiDisponibili() < ristorante.getPiatti().length){
-            for (int i = 0; i < ristorante.getPiatti().length; i++) {
-                if (ristorante.getPiatti()[i] == null){
-                    ristorante.getPiatti()[i] == new Piatto(NOMI_PIATTI[i % 3], i);
-                }
-            }
+
+    @Override
+    public void run() {
+        for (int i = 0; i < 15; i++) {
+            ristorante.creaPiatto(this);
+            try {
+                Thread.sleep((long) (Math.random() * 300));
+            } catch (InterruptedException e) {}
         }
     }
 }
