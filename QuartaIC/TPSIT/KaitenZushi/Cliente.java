@@ -24,12 +24,12 @@ public class Cliente implements Runnable{
         return ristorante;
     }
 
-    public void setPiatto(Piatto piatto) {
-        this.piatto = piatto;
-    }
-
     public boolean isHaGiaMangiato() {
         return haGiaMangiato;
+    }
+
+    public void setPiatto(Piatto piatto) {
+        this.piatto = piatto;
     }
 
     public void setHaGiaMangiato(boolean haGiaMangiato) {
@@ -40,11 +40,15 @@ public class Cliente implements Runnable{
     public void run() {
         double scelta = 1;
         while (scelta > 0.3){
-            ristorante.prendiPiatto(this);
+            if (this.piatto == null && !this.haGiaMangiato) ristorante.prendiPiatto(this);
+            else {
+                ristorante.prendiPiatto(this);
+                scelta = Math.random();
+            }
             try {
                 Thread.sleep((long) (Math.random() * 400));
             } catch (InterruptedException e) {}
-            scelta = Math.random();
+            this.piatto = null;
         }
     }
 }

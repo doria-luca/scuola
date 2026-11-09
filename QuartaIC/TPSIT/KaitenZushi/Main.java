@@ -26,7 +26,7 @@ public class Main {
         }
 
         try {
-            Thread.sleep(10000);
+            Thread.sleep(5000);
         } catch (InterruptedException e) {}
 
         System.out.println("Piatti venduti: " + ristorante.getPiattiVenduti().get());
