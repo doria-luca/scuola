@@ -52,7 +52,7 @@ public class Ristorante {
         this.cuochi = cuochi;
     }
     
-    public void creaPiatto(Cuoco cuoco){
+    public void creaPiatto(Cuoco c){
         lockCuochi.lock();
         try {
             if (piattiDisponibili.get() < piatti.length){
