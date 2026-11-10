@@ -280,46 +280,6 @@ public class DoubleLinkedList<T> implements Iterable<T> {
         return false;
     }
 
-    public void swapConsecutive(int position) {
-        if (position < 0 || position >= this.length) {
-            throw new IndexOutOfBoundsException("Posizione " + position + " fuori dai limiti");
-        }
-
-        if (position + 1 == this.length) {
-            return;
-        }
-        Nodo scan1;
-        if (position < this.getPuntoMedio()) {
-            scan1 = this.testa;
-            for (int i = 0; i < position; i++) {
-                scan1 = scan1.getSucc();
-            }
-        }
-        else {
-            scan1 = this.coda;
-            for (int i = this.length - 1; i > position; i--) {
-                scan1 = scan1.getPrec();
-            }
-        }
-        Nodo scan2 = scan1.getSucc();
-        if (scan1 == this.testa) {
-            this.testa = scan2;
-        }
-        else {
-            scan1.getPrec().setSucc(scan2);
-        }
-        if (scan2 == this.coda) {
-            this.coda = scan1;
-        }
-        else {
-            scan1.getPrec().setSucc(scan2);
-        }
-        scan1.setSucc(scan2.getSucc());
-        scan2.setSucc(scan1);
-        scan2.setPrec(scan1.getPrec());
-        scan1.setPrec(scan2);
-    }
-
     public <E> DoubleLinkedList<E> map(Function<T, E> f) {
         DoubleLinkedList<E> newList = new DoubleLinkedList<>();
         forEach(e -> newList.add(f.apply(e)));
