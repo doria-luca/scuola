@@ -1,7 +1,5 @@
 package QuartaIC.Informatica.Liste.TreniMerce;
 
-import java.util.LinkedList;
-
 import QuartaIC.Informatica.Liste.DoubleLinkedList;
 
 public class Convoglio {
