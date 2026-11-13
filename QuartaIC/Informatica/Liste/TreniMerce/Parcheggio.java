@@ -15,4 +15,8 @@ public class Parcheggio {
     public void rimuoviVagone(int index){
         parcheggio.remove(index);
     }
+
+    public DoubleLinkedList<Vagone> getLista(){
+        return parcheggio;
+    }
 }

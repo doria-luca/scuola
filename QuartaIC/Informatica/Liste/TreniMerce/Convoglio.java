@@ -1,5 +1,7 @@
 package QuartaIC.Informatica.Liste.TreniMerce;
 
+import java.util.LinkedList;
+
 import QuartaIC.Informatica.Liste.DoubleLinkedList;
 
 public class Convoglio {
@@ -36,5 +38,9 @@ public class Convoglio {
             }
         }
         System.out.println("Numero merci presenti: " + countMerci + ", Numero passeggeri presenti: " + countPasseggeri);
+    }
+
+    public DoubleLinkedList<Vagone> getLista() {
+        return convoglio;
     }
 }
