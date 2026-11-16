@@ -40,15 +40,15 @@ public class Cliente implements Runnable{
     public void run() {
         double scelta = 1;
         while (scelta > 0.3){
-            if (this.piatto == null && !this.haGiaMangiato) ristorante.prendiPiatto(this);
-            else {
+            synchronized (ristorante.getNastro()) {
+                while (ristorante.getNastro().isEmpty()){
+                    try {
+                        wait();
+                    } catch (InterruptedException e) {}
+                }
                 ristorante.prendiPiatto(this);
                 scelta = Math.random();
-            }
-            try {
-                Thread.sleep((long) (Math.random() * 400));
-            } catch (InterruptedException e) {}
-            this.piatto = null;
+            } 
         }
     }
 }

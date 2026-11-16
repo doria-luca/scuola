@@ -19,10 +19,14 @@ public class Cuoco implements Runnable{
     @Override
     public void run() {
         for (int i = 0; i < 15; i++) {
-            ristorante.creaPiatto();
-            try {
-                Thread.sleep((long) (Math.random() * 300));
-            } catch (InterruptedException e) {}
+            synchronized (ristorante.getNastro()) {
+                while (!ristorante.getNastro().isEmpty()){
+                    try {
+                        wait();
+                    } catch (InterruptedException e) {}
+                }
+                ristorante.creaPiatto(); 
+            }
         }
-    }
+    }   
 }
