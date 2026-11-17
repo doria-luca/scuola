@@ -1,4 +1,4 @@
-package QuartaIC.Informatica.Liste.TreniMerce;
+package QuartaIC.Informatica.Liste.EsListe.TreniMerce;
 
 import QuartaIC.Informatica.Liste.DoubleLinkedList;
 

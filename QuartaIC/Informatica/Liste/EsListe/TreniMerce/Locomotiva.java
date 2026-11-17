@@ -1,4 +1,4 @@
-package QuartaIC.Informatica.Liste.TreniMerce;
+package QuartaIC.Informatica.Liste.EsListe.TreniMerce;
 
 public class Locomotiva extends Vagone{
     public Locomotiva(String nVagone) {
