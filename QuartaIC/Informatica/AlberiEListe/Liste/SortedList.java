@@ -1,4 +1,4 @@
-package QuartaIC.Informatica.Liste;
+package QuartaIC.Informatica.AlberiEListe.Liste;
 
 public class SortedList<T extends Comparable<T>> extends List<T>{
     private boolean isSorted;

@@ -1,6 +1,6 @@
-package QuartaIC.Informatica.Liste.EsPileEStack.ConversioneEsaToDec;
+package QuartaIC.Informatica.AlberiEListe.Liste.EsPileEStack.ConversioneEsaToDec;
 
-import QuartaIC.Informatica.Liste.Stack;
+import QuartaIC.Informatica.AlberiEListe.Liste.Stack;
 
 public class Convertitore {
     private static final String[] VALORI = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"};

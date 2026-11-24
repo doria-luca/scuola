@@ -1,6 +1,6 @@
 package QuartaIC.Informatica.Triage;
 
-import QuartaIC.Informatica.Liste.SortedList;
+import QuartaIC.Informatica.AlberiEListe.Liste.SortedList;
 
 public class Main {
     public static void main(String[] args) {

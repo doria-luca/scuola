@@ -1,6 +1,6 @@
 package QuartaIC.Informatica.CorsiDiLaurea;
 
-import QuartaIC.Informatica.Liste.List;
+import QuartaIC.Informatica.AlberiEListe.Liste.List;
 
 public class Assegnazioni {
     private List<Tesi> tesi;

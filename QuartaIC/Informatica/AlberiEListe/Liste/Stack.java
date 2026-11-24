@@ -1,4 +1,4 @@
-package QuartaIC.Informatica.Liste;
+package QuartaIC.Informatica.AlberiEListe.Liste;
 
 import java.util.Iterator;
 import java.util.function.Consumer;

@@ -1,6 +1,6 @@
-package QuartaIC.Informatica.Liste.EsPileEStack.CheckEspressioni;
+package QuartaIC.Informatica.AlberiEListe.Liste.EsPileEStack.CheckEspressioni;
 
-import QuartaIC.Informatica.Liste.Stack;
+import QuartaIC.Informatica.AlberiEListe.Liste.Stack;
 
 public class CheckEspressione {
     private Stack<String> parentesi;

@@ -1,4 +1,4 @@
-package QuartaIC.Informatica.Liste.EsListe.TreniMerce;
+package QuartaIC.Informatica.AlberiEListe.Liste.EsListe.TreniMerce;
 
 public class VagonePasseggeri extends Vagone{
     private int nPasseggeri;

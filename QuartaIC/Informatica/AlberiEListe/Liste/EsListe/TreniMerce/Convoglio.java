@@ -1,6 +1,6 @@
-package QuartaIC.Informatica.Liste.EsListe.TreniMerce;
+package QuartaIC.Informatica.AlberiEListe.Liste.EsListe.TreniMerce;
 
-import QuartaIC.Informatica.Liste.DoubleLinkedList;
+import QuartaIC.Informatica.AlberiEListe.Liste.DoubleLinkedList;
 
 public class Convoglio {
     private DoubleLinkedList<Vagone> convoglio;
