@@ -32,7 +32,7 @@ public class Queue<T> implements Iterable<T>{
         return new Iteratore(this);
     }
 
-    public void unequeue(T element) {
+    public void enqueue(T element) {
         this.queue.add(element);
     }
 
