@@ -1,6 +1,8 @@
 {
-    "java.project.referencedLibraries": [
-        "lib/**/*.jar",
-        "c:\\Users\\luca.doria\\Downloads\\CodePile.jar"
-    ]
+  "java.project.sourcePaths": [
+    "."
+  ],
+  "java.project.referencedLibraries": [
+    "lib/**/*.jar"
+  ]
 }
