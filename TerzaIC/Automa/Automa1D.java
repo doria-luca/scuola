@@ -1,4 +1,4 @@
-package Automa;
+package TerzaIC.Automa;
 
 public class Automa1D {
     private int[] striscia;

@@ -1,3 +1,5 @@
+package TerzaIC.ASCIICanvas;
+
 public class Cerchio implements Forma {
     private double centroX;
     private double centroY;

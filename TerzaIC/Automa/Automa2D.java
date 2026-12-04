@@ -1,4 +1,4 @@
-package Automa;
+package TerzaIC.Automa;
 
 import java.util.Scanner;
 

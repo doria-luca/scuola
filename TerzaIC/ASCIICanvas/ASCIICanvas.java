@@ -1,3 +1,5 @@
+package TerzaIC.ASCIICanvas;
+
 public class ASCIICanvas {
     private Forma[] forme;
     private int numeroForme;

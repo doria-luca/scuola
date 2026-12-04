@@ -60,4 +60,8 @@ public class AlberoBinario<T> {
         this.preordineAux(c, n.getSx());
         this.preordineAux(c, n.getDx());
     }
+
+    public void ordine(){
+        
+    }
 }

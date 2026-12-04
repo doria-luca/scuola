@@ -1,3 +1,5 @@
+package TerzaIC.ASCIICanvas;
+
 public class Rettangolo implements Forma{
     private double bassoSxX;
     private double bassoSxY;

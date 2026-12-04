@@ -1,6 +1,6 @@
-package Automa.BonusAutoma1D;
+package TerzaIC.Automa.BonusAutoma1D;
 
-import Automa.Automa1D;
+import TerzaIC.Automa.Automa1D;
 
 public class AutomaXOR extends Automa1D{
     public AutomaXOR(int larghezza, int regola) { 
