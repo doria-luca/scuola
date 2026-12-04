@@ -42,7 +42,7 @@ public class Espressione {
                         ultimoIns = sub;
                     }
                     else if (ultimoIns.equals("")) {
-                        stack.enqueue(sub);
+                        queue.enqueue(sub);
                     }
                     else {
                         queue.enqueue(stack.pop());
