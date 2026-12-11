@@ -42,7 +42,7 @@ public class Ordinatore {
     public static void main(String[] args) {
         String f = "QuartaIC/Informatica/OrdinaNomi/Nomi.txt";
         Ordinatore o = new Ordinatore(f);
-        o.leggiFile().stampaLista();
+        o.leggiFile().printLine();
         o.scriviFile();
     }
 }
