@@ -1,4 +1,4 @@
-package AdventOfCode2026;
+package AdventOfCode2026.Day1;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
