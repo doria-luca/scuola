@@ -84,14 +84,14 @@ public class BST<T extends Comparable<T>> {
         }
     }
 
-    public List<T> toList(){
+    public List<T> toList() {
         List<T> lista = new List<>();
         if (this.radice != null) {
             Queue<NodoAlbero> coda = new Queue<>();
             coda.enqueue(radice);
             while (!coda.isEmpty()) {
                 NodoAlbero estratto = coda.dequeue();
-                if (estratto == null) continue;
+                if (estratto == null) continue; 
                 lista.add(estratto.getDato());
                 coda.enqueue(estratto.getSx());
                 coda.enqueue(estratto.getDx());
@@ -100,15 +100,45 @@ public class BST<T extends Comparable<T>> {
         return lista;
     }
 
-    public void heapsort(){
+    public void heapSort() {
         List<T> lista = toList();
+        List<T> risultato = new List<>();
+        int index = lista.length() / 2 - 1;
+        for (int j = index; j >= 0; j--) {
+            heapify(lista, j);
+        }
+        while (!lista.isEmpty()) {
+            lista.swap(0, lista.length() - 1);
+            risultato.insert(lista.get(lista.length() - 1), 0);
+            lista.remove(lista.length() - 1);
+            heapify(lista, 0);
+        }
+        risultato.print();
     }
 
-    public T cercaMax(List<T> l){
-        T max = l.get(0);
-        for (int i = 0; i < l.length(); i++) {
-            if (max.compareTo(l.get(i)) < 0) max = l.get(i);
+    private void heapify(List<T> list, int index) {
+        int i = index * 2 + 1;
+        if (i + 1 >= list.length()) return;
+
+        T sx = list.get(i);
+        T e = list.get(index);
+        T dx = list.get(i + 1);
+    
+        if (sx.compareTo(e) > 0) {
+            if(sx.compareTo(dx) > 0) {
+                list.swap(index, i);
+                heapify(list, i);
+            }
+            else {
+                list.swap(index, i + 1);
+                heapify(list, i + 1);
+            }
         }
-        return max;
+        else {
+            if (dx.compareTo(e) > 0) {
+                list.swap(index, i + 1);
+                heapify(list, i + 1);
+            }
+        }
     }
 }
