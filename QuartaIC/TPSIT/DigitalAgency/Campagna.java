@@ -1,8 +1,8 @@
 package QuartaIC.TPSIT.DigitalAgency;
 
 public class Campagna {
-    private int id;
-    private String cliente;
+    private final int id;
+    private final String cliente;
     private double budget;
     private int visualizzazioni;
     private int click;

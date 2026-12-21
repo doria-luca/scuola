@@ -16,4 +16,11 @@ public class Registro {
         contatore++;
         operazioni.add(contatore + " - " + msg);
     }
+
+    public synchronized void stampaRiepilogo() {
+        System.out.println("\n========== REGISTRO ==========");
+        for (String operazione : operazioni) {
+            System.out.println(operazione);
+        }
+    }
 }

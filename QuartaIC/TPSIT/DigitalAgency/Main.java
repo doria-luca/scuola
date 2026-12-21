@@ -34,6 +34,9 @@ public class Main {
             }
         }
 
+        registro.stampaRiepilogo();
+
+        System.out.println("\n========== STATO FINALE ==========");
         for (Campagna c : agenzia.getCampagne()) {
             try {
                 c.iniziaLettura();
