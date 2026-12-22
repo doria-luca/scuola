@@ -17,8 +17,8 @@ public class Day1Part2 {
         }
         if (direzione == 'L') {
             if (attuale - movimento < 0) {
+                if (attuale != 0) risultato++;
                 attuale = attuale - movimento + 100;
-                risultato++;
             }
             else attuale -= movimento;
         }

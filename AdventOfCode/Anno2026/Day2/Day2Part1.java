@@ -1,4 +1,4 @@
-package AdventOfCode2026.Day2;
+package AdventOfCode.Anno2026.Day2;
 
 import java.io.IOException;
 import java.nio.file.Files;
