@@ -1,4 +1,4 @@
-package AdventOfCode2026.Day1;
+package AdventOfCode.Anno2026.Day1;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.stream.Stream;
 
-public class Day1Part2 {
+public class Day1Part1 {
     public static ArrayList<Integer> getNumeri(int[] input){
         ArrayList<Integer> numeri = new ArrayList<>();
         for (int i = 0; i < input.length; i++) {
@@ -30,7 +30,7 @@ public class Day1Part2 {
         }
         int primo = 0, secondo = 0, terzo = 0;
         for (int i = 0; i < 3; i++) {
-            int posizione = getMin(ripetizioni);
+            int posizione = getMax(ripetizioni);
             switch (i) {
                 case 0:
                     primo = n.get(posizione);
@@ -43,11 +43,11 @@ public class Day1Part2 {
                     break;
             }
             n.remove(posizione);
-            ripetizioni = rimuoviMin(ripetizioni, posizione);
+            ripetizioni = rimuoviMax(ripetizioni, posizione);
         }
         System.out.println(primo * secondo * terzo);
         for (int i = 0; i < 3; i++) {
-            int posizione = getMin(ripetizioni);
+            int posizione = getMax(ripetizioni);
             switch (i) {
                 case 0:
                     primo = n.get(posizione);
@@ -60,23 +60,23 @@ public class Day1Part2 {
                     break;
             }
             n.remove(posizione);
-            ripetizioni = rimuoviMin(ripetizioni, posizione);
+            ripetizioni = rimuoviMax(ripetizioni, posizione);
         }
     }
 
-    public static int getMin(int[] ripetizioni){
+    public static int getMax(int[] ripetizioni){
         int posizione = 0;
-        int min = 60000000;
+        int max = 0;
         for (int i = 0; i < ripetizioni.length; i++) {
-            if (ripetizioni[i] < min){
-                min = ripetizioni[i];
+            if (ripetizioni[i] > max){
+                max = ripetizioni[i];
                 posizione = i;
             }
         }
         return posizione;
     }
 
-    public static int[] rimuoviMin(int[] ripetizioni, int posizione){
+    public static int[] rimuoviMax(int[] ripetizioni, int posizione){
         int[] nuovo = new int[ripetizioni.length - 1];
         ripetizioni[posizione] = 0;
         int a = 0;
@@ -90,14 +90,13 @@ public class Day1Part2 {
     }
 
     public static void main(String[] args) {
-        Path path = Path.of("AdventOfCode2026/Day1input.txt");
+        Path path = Path.of("AdventOfCode/Anno2026/Day1/Day1input.txt");
         try (Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8)) {
             int[] numeri = lines
                     .map(String::trim)
                     .filter(s -> !s.isEmpty())
                     .mapToInt(Integer::parseInt)
                     .toArray();
-
             getRisultato(numeri);
         } catch (IOException e) {
             System.err.println("Errore nella lettura: " + e.getMessage());
